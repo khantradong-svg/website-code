@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海外輸出・費用計算・輸入チェック | 東京カー 野田市店</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('siteTheme');
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="export">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span data-i18n="topbar_loc">📍 千葉県野田市横内５７−２</span>
+        <span data-i18n="topbar_hours">毎日 9:00〜19:00</span>
+        <span data-i18n="topbar_free">ご相談・お見積り無料</span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:09099711783">📞 090-9971-1783</a>
+        <a href="tel:08098354479">📞 080-9835-4479</a>
+        <a href="mailto:tokyo_car_dealer@yahoo.co.jp">✉️ tokyo_car_dealer@yahoo.co.jp</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="logo.jpeg" alt="東京カー ロゴ" class="logo-img">
+        <div class="logo-text">
+          <span class="logo-title" data-i18n="brand_title">東京カー</span>
+          <span class="logo-sub" data-i18n="brand_sub">株式会社カアントレーディング</span>
+        </div>
+      </a>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <a href="inventory.html" class="nav-link" data-i18n="nav_inventory">在庫一覧</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" data-i18n="nav_auction">オークション ⌄</button>
+          <div class="nav-dropdown-menu">
+            <a href="auctions.html#live"><strong data-i18n="dd_auc_live">オークション代行</strong><span data-i18n="dd_auc_live_d">USS・TAA・JUなど全国会場から直接入札</span></a>
+            <a href="auctions.html#how"><strong data-i18n="dd_auc_how">入札・購入の流れ</strong><span data-i18n="dd_auc_how_d">初めての方でも安心の4ステップ</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" style="color:var(--gold-light);" data-i18n="nav_export">輸出サービス ⌄</button>
+          <div class="nav-dropdown-menu">
+            <a href="#top"><strong data-i18n="dd_exp_ov">輸出サービス概要</strong><span data-i18n="dd_exp_ov_d">RoRo船・コンテナ船で世界へお届け</span></a>
+            <a href="#calculator"><strong data-i18n="dd_exp_calc">輸出費用シミュレーター</strong><span data-i18n="dd_exp_calc_d">C&F概算見積りをリアルタイム計算</span></a>
+            <a href="#eligibility"><strong data-i18n="dd_exp_imp">輸入年式チェック</strong><span data-i18n="dd_exp_imp_d">ケニア・ウガンダ等の年式規制を確認</span></a>
+            <a href="#vin"><strong data-i18n="dd_exp_vin">車台番号・VIN確認</strong><span data-i18n="dd_exp_vin_d">実車の年式・エンジン型式をチェック</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" data-i18n="nav_services">サービス ⌄</button>
+          <div class="nav-dropdown-menu">
+            <a href="sell.html"><strong data-i18n="dd_srv_sell">車・トラック高価買取</strong><span data-i18n="dd_srv_sell_d">事故車・不動車・ダンプも即現金買取</span></a>
+            <a href="#parts"><strong data-i18n="dd_srv_parts">中古パーツ・輸出</strong><span data-i18n="dd_srv_parts_d">部品手配・コンテナ混載のご相談</span></a>
+            <a href="index.html#faq"><strong data-i18n="dd_srv_faq">よくあるご質問</strong><span data-i18n="dd_srv_faq_d">購入・支払い・輸送に関するFAQ</span></a>
+            <a href="contact.html"><strong data-i18n="dd_srv_contact">野田市店へお問い合わせ</strong><span data-i18n="dd_srv_contact_d">無料相談・展示場アクセス</span></a>
+          </div>
+        </div>
+        <a href="sell.html" class="nav-link" data-i18n="nav_buy">買取</a>
+        <a href="contact.html" class="nav-link" data-i18n="nav_contact">お問い合わせ</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search">🔍</button>
+        <div class="switcher-dropdown">
+          <button type="button" class="pill-btn" id="currencyToggleBtn">JPY ¥ ⌄</button>
+          <div class="switcher-menu" id="currencyMenu">
+            <button type="button" data-currency="JPY">JPY ¥</button>
+            <button type="button" data-currency="USD">USD $</button>
+            <button type="button" data-currency="GBP">GBP £</button>
+            <button type="button" data-currency="KES">KES KSh</button>
+          </div>
+        </div>
+        <div class="switcher-dropdown">
+          <button type="button" class="pill-btn" id="langToggleBtn">🌐 日本語 ⌄</button>
+          <div class="switcher-menu" id="langMenu">
+            <button type="button" data-lang="ja">日本語</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light mode">☀️</button>
+        <a href="tel:09099711783" class="phone-btn" aria-label="Call">📞</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head"><strong data-i18n="brand_full">東京カー 野田市店</strong><button type="button" class="icon-btn" id="closeMobileDrawer">×</button></div>
+      <a href="index.html" data-i18n="nav_home">ホーム</a>
+      <a href="inventory.html" data-i18n="nav_inventory">在庫一覧</a>
+      <a href="auctions.html" data-i18n="nav_auction_plain">オークション</a>
+      <a href="export.html" data-i18n="nav_export_plain">輸出サービス</a>
+      <a href="sell.html" data-i18n="nav_buy">買取</a>
+      <a href="contact.html" data-i18n="nav_contact">お問い合わせ</a>
+    </div>
+  </div>
+
+  <section class="page-hero" id="top">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="bc_home">ホーム</a> › <span data-i18n="nav_export_plain">輸出サービス</span></div>
+      <h1 data-i18n="exp_page_title">海外輸出サービス・C&F計算</h1>
+      <p data-i18n="exp_page_desc">横浜・川崎・名古屋など日本の主要港から世界各国へ。RoRo船・コンテナ船の手配、輸出抹消、JEVIC/QISJ検査、船積書類作成まで一括サポートします。</p>
+    </div>
+  </section>
+
+  <!-- RoRo vs Container -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="grid-2">
+        <div class="feature-card">
+          <div class="feature-icon">🚢</div>
+          <h3 data-i18n="exp_roro_t">RoRo輸送（ロールオン・ロールオフ）</h3>
+          <p data-i18n="exp_roro_d">自走可能な乗用車・SUV・ミニバン・トラック・重機に最適な低コスト輸送方式。車両を専用船内に直接積み込むため、最も一般的でスピーディです。</p>
+        </div>
+        <div class="feature-card" id="parts">
+          <div class="feature-icon">📦</div>
+          <h3 data-i18n="exp_cont_t">コンテナ輸送・中古パーツ混載</h3>
+          <p data-i18n="exp_cont_d">高級車・複数台の同時輸送・中古部品（エンジン・バンパー・足回り等）や建機パーツの混載輸出におすすめ。20ft / 40ftコンテナで安全に保護します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Landed Cost Calculator -->
+  <section class="section section-grey" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="exp_calc_eyebrow">輸出費用計算</span>
+          <h2 class="section-title" data-i18n="exp_calc_title">輸出費用シミュレーター（C&F概算）</h2>
+          <p class="section-sub" data-i18n="exp_calc_sub">車両価格・仕向国・輸送方法を選択すると、通貨設定に応じた概算合計をリアルタイム計算します。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="form-group">
+            <label for="calcPrice" data-i18n="exp_calc_price">車両価格 FOB（円）</label>
+            <input type="number" id="calcPrice" class="form-control" value="1000000" min="100000" step="50000">
+          </div>
+          <div class="form-group">
+            <label for="calcDest" data-i18n="exp_calc_dest">仕向国・港</label>
+            <select id="calcDest" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="calcMethod" data-i18n="exp_calc_method">輸送方法</label>
+            <select id="calcMethod" class="form-control">
+              <option value="roro" data-i18n="exp_method_roro">RoRo船（自走積み込み）</option>
+              <option value="container" data-i18n="exp_method_cont">コンテナ輸送（混載概算）</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result" id="calcOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Can I Import Checker -->
+  <section class="section section-white" id="eligibility">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card-box">
+          <span class="eyebrow" data-i18n="exp_imp_eyebrow">輸入規制チェック</span>
+          <h2 class="section-title" style="font-size:24px;margin-bottom:8px;" data-i18n="exp_imp_title">輸入年式規制チェック</h2>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:18px;" data-i18n="exp_imp_sub">仕向国と車両の初度登録年を入力して、輸入対象かどうかの目安を確認できます。</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="impDest" data-i18n="exp_imp_country">仕向国</label>
+              <select id="impDest" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="impYear" data-i18n="exp_imp_year">年式</label>
+              <input type="number" id="impYear" class="form-control" value="2019" min="1990" max="2026">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="impCheckBtn" style="margin-top:16px;" data-i18n="exp_imp_btn">チェックする</button>
+          <div id="impResult"></div>
+        </div>
+
+        <!-- VIN / Chassis Lookup -->
+        <div class="card-box" id="vin">
+          <span class="eyebrow" data-i18n="exp_vin_eyebrow">車台番号照会</span>
+          <h2 class="section-title" style="font-size:24px;margin-bottom:8px;" data-i18n="exp_vin_title">車台番号・VINチェック</h2>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:18px;" data-i18n="exp_vin_sub">展示車や中古車の車台番号（例: 6AA-ZVW60 / ZVW41-3117363）で照会できます。</p>
+          <form id="vinForm" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-group">
+              <label for="vinInput" data-i18n="exp_vin_label">車台番号 / フレームNo.</label>
+              <input type="text" id="vinInput" class="form-control" data-i18n-placeholder="exp_vin_ph" placeholder="例: ZVW41-3117363">
+            </div>
+            <button type="submit" class="btn btn-navy" data-i18n="exp_vin_btn">検索・照会</button>
+          </form>
+          <div id="vinResult"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destination Guides Grid -->
+  <section class="section section-grey">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow" data-i18n="exp_dest_eyebrow">主な輸出先</span>
+        <h2 class="section-title" data-i18n="exp_dest_title">主な輸出先国・港・目安スケジュール</h2>
+      </div>
+      <div class="grid-4" id="destinationsGrid"></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2 data-i18n="exp_cta_title">正確なC&Fお見積り・船積スケジュールはお問い合わせください</h2>
+      <p data-i18n="exp_cta_desc">複数台まとめ輸出、コンテナ混載、中古パーツの同梱なども柔軟に対応いたします。</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-primary" data-i18n="exp_cta_btn1">輸出見積りを依頼 ›</a>
+        <a href="tel:09099711783" class="btn btn-gold">📞 090-9971-1783</a>
+        <a href="tel:08098354479" class="btn btn-secondary">📞 080-9835-4479</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="logo.jpeg" alt="東京カー">
+            <div><strong style="color:#fff;font-size:16px;display:block;" data-i18n="brand_title">東京カー</strong><span style="font-size:11px;color:rgba(255,255,255,0.65);" data-i18n="brand_sub">株式会社カアントレーディング</span></div>
+          </div>
+          <p data-i18n="footer_desc">安くて良い車が宜しければ東京カー。千葉県野田市より、高品質な中古車・トラック・重機の国内販売、買取、世界各国への輸出を行っています。</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_links">メニュー</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">ホーム</a></li>
+            <li><a href="inventory.html" data-i18n="nav_inventory">在庫一覧</a></li>
+            <li><a href="auctions.html" data-i18n="nav_auction_plain">オークション</a></li>
+            <li><a href="sell.html" data-i18n="nav_buy">買取</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_services">輸出・サービス</h4>
+          <ul>
+            <li><a href="export.html" data-i18n="dd_exp_ov">輸出サービス概要</a></li>
+            <li><a href="export.html#calculator" data-i18n="dd_exp_calc">輸出費用シミュレーター</a></li>
+            <li><a href="export.html#eligibility" data-i18n="dd_exp_imp">輸入年式チェック</a></li>
+            <li><a href="export.html#vin" data-i18n="dd_exp_vin">車台番号・VIN確認</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_contact">店舗・お問い合わせ</h4>
+          <ul>
+            <li data-i18n="topbar_loc">📍 千葉県野田市横内５７−２</li>
+            <li><a href="tel:09099711783">📞 090-9971-1783</a></li>
+            <li><a href="tel:08098354479">📞 080-9835-4479</a></li>
+            <li><a href="mailto:tokyo_car_dealer@yahoo.co.jp">✉️ tokyo_car_dealer@yahoo.co.jp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_rights">© 2026 東京カー 野田市店（株式会社カアントレーディング）. All rights reserved.</span>
+        <span data-i18n="footer_licence">千葉県公安委員会 古物商許可 第441080001708号 / 株式会社カアントレーディング</span>
+        <a href="privacy.html" data-i18n="footer_privacy">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="tel:09099711783" class="floating-call">📞 <span data-i18n="floating_call">無料相談</span></a>
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

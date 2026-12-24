@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高価買取（乗用車・ダンプ・トラック・不動車） | 東京カー 野田市店</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('siteTheme');
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sell">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span data-i18n="topbar_loc">📍 千葉県野田市横内５７−２</span>
+        <span data-i18n="topbar_hours">毎日 9:00〜19:00</span>
+        <span data-i18n="topbar_free">ご相談・お見積り無料</span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:09099711783">📞 090-9971-1783</a>
+        <a href="tel:08098354479">📞 080-9835-4479</a>
+        <a href="mailto:tokyo_car_dealer@yahoo.co.jp">✉️ tokyo_car_dealer@yahoo.co.jp</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="logo.jpeg" alt="東京カー ロゴ" class="logo-img">
+        <div class="logo-text">
+          <span class="logo-title" data-i18n="brand_title">東京カー</span>
+          <span class="logo-sub" data-i18n="brand_sub">株式会社カアントレーディング</span>
+        </div>
+      </a>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <a href="inventory.html" class="nav-link" data-i18n="nav_inventory">在庫一覧</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" data-i18n="nav_auction">オークション ⌄</button>
+          <div class="nav-dropdown-menu">
+            <a href="auctions.html#live"><strong data-i18n="dd_auc_live">オークション代行</strong><span data-i18n="dd_auc_live_d">USS・TAA・JUなど全国会場から直接入札</span></a>
+            <a href="auctions.html#how"><strong data-i18n="dd_auc_how">入札・購入の流れ</strong><span data-i18n="dd_auc_how_d">初めての方でも安心の4ステップ</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" data-i18n="nav_export">輸出サービス ⌄</button>
+          <div class="nav-dropdown-menu">
+            <a href="export.html"><strong data-i18n="dd_exp_ov">輸出サービス概要</strong><span data-i18n="dd_exp_ov_d">RoRo船・コンテナ船で世界へお届け</span></a>
+            <a href="export.html#calculator"><strong data-i18n="dd_exp_calc">輸出費用シミュレーター</strong><span data-i18n="dd_exp_calc_d">C&F概算見積りをリアルタイム計算</span></a>
+            <a href="export.html#eligibility"><strong data-i18n="dd_exp_imp">輸入年式チェック</strong><span data-i18n="dd_exp_imp_d">ケニア・ウガンダ等の年式規制を確認</span></a>
+            <a href="export.html#vin"><strong data-i18n="dd_exp_vin">車台番号・VIN確認</strong><span data-i18n="dd_exp_vin_d">実車の年式・エンジン型式をチェック</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" data-i18n="nav_services">サービス ⌄</button>
+          <div class="nav-dropdown-menu">
+            <a href="sell.html"><strong data-i18n="dd_srv_sell">車・トラック高価買取</strong><span data-i18n="dd_srv_sell_d">事故車・不動車・ダンプも即現金買取</span></a>
+            <a href="export.html#parts"><strong data-i18n="dd_srv_parts">中古パーツ・輸出</strong><span data-i18n="dd_srv_parts_d">部品手配・コンテナ混載のご相談</span></a>
+            <a href="index.html#faq"><strong data-i18n="dd_srv_faq">よくあるご質問</strong><span data-i18n="dd_srv_faq_d">購入・支払い・輸送に関するFAQ</span></a>
+            <a href="contact.html"><strong data-i18n="dd_srv_contact">野田市店へお問い合わせ</strong><span data-i18n="dd_srv_contact_d">無料相談・展示場アクセス</span></a>
+          </div>
+        </div>
+        <a href="sell.html" class="nav-link active" data-i18n="nav_buy">買取</a>
+        <a href="contact.html" class="nav-link" data-i18n="nav_contact">お問い合わせ</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search">🔍</button>
+        <div class="switcher-dropdown">
+          <button type="button" class="pill-btn" id="currencyToggleBtn">JPY ¥ ⌄</button>
+          <div class="switcher-menu" id="currencyMenu">
+            <button type="button" data-currency="JPY">JPY ¥</button>
+            <button type="button" data-currency="USD">USD $</button>
+            <button type="button" data-currency="GBP">GBP £</button>
+            <button type="button" data-currency="KES">KES KSh</button>
+          </div>
+        </div>
+        <div class="switcher-dropdown">
+          <button type="button" class="pill-btn" id="langToggleBtn">🌐 日本語 ⌄</button>
+          <div class="switcher-menu" id="langMenu">
+            <button type="button" data-lang="ja">日本語</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light mode">☀️</button>
+        <a href="tel:09099711783" class="phone-btn" aria-label="Call">📞</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head"><strong data-i18n="brand_full">東京カー 野田市店</strong><button type="button" class="icon-btn" id="closeMobileDrawer">×</button></div>
+      <a href="index.html" data-i18n="nav_home">ホーム</a>
+      <a href="inventory.html" data-i18n="nav_inventory">在庫一覧</a>
+      <a href="auctions.html" data-i18n="nav_auction_plain">オークション</a>
+      <a href="export.html" data-i18n="nav_export_plain">輸出サービス</a>
+      <a href="sell.html" data-i18n="nav_buy">買取</a>
+      <a href="contact.html" data-i18n="nav_contact">お問い合わせ</a>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="bc_home">ホーム</a> › <span data-i18n="nav_buy">買取</span></div>
+      <h1 data-i18n="sell_page_title">ダンプ・トラックからどんな車でも高価即現金買取</h1>
+      <p data-i18n="sell_page_desc">事故車・不動車・過走行車・車検切れもOK！海外輸出ルートを持つ東京カー（株式会社カアントレーディング）ならではのダイレクト査定で、ご相談・お見積もりは無料です。</p>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3 data-i18n="sell_f1_t">ダンプ・トラック・建機もOK</h3>
+          <p data-i18n="sell_f1_d">乗用車・軽自動車だけでなく、商用バン・ダンプカー・トラック・フォークリフト・重機・中古パーツも積極買取中です。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛠️</div>
+          <h3 data-i18n="sell_f2_t">事故車・不動車・過走行OK</h3>
+          <p data-i18n="sell_f2_d">他店で値段がつかなかった車や動かないお車も、部品取りや輸出需要を活かしてしっかり査定いたします。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💴</div>
+          <h3 data-i18n="sell_f3_t">高価即現金買取・無料相談</h3>
+          <p data-i18n="sell_f3_d">ご納得いただければスピード現金買取に対応。面倒な名義変更・廃車手続きもお任せいただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appraisal Form -->
+  <section class="section section-grey">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <div class="card-box">
+          <span class="eyebrow" data-i18n="sell_form_eyebrow">無料査定</span>
+          <h2 class="section-title" style="font-size:24px;margin-bottom:8px;" data-i18n="sell_form_title">無料買取査定フォーム</h2>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:20px;" data-i18n="sell_form_sub">お車の情報をご入力ください。担当者より折り返しご連絡いたします。</p>
+          <form action="https://formspree.io/f/mzegkjkv" method="POST" data-formspree-form>
+            <input type="hidden" name="_subject" value="Tokyo Car Noda - Free Buyback Appraisal">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="form-grid">
+              <div class="form-group">
+                <label data-i18n="sell_lbl_name">お名前 *</label>
+                <input type="text" name="name" class="form-control" required data-i18n-placeholder="sell_ph_name" placeholder="山田 太郎">
+              </div>
+              <div class="form-group">
+                <label data-i18n="sell_lbl_phone">電話番号 *</label>
+                <input type="tel" name="phone" class="form-control" required placeholder="090-XXXX-XXXX">
+              </div>
+              <div class="form-group">
+                <label data-i18n="sell_lbl_model">メーカー・車種 *</label>
+                <input type="text" name="vehicle_model" class="form-control" required data-i18n-placeholder="sell_ph_model" placeholder="例: トヨタ プリウス / いすゞ エルフ ダンプ">
+              </div>
+              <div class="form-group">
+                <label data-i18n="sell_lbl_year">年式</label>
+                <input type="number" name="year" class="form-control" placeholder="2017" min="1985" max="2026">
+              </div>
+              <div class="form-group">
+                <label data-i18n="sell_lbl_km">走行距離 (km)</label>
+                <input type="number" name="mileage_km" class="form-control" placeholder="85000">
+              </div>
+              <div class="form-group">
+                <label data-i18n="sell_lbl_cond">車両状態</label>
+                <select name="condition" class="form-control">
+                  <option data-i18n="sell_cond_1">走行可能・良好</option>
+                  <option data-i18n="sell_cond_2">車検切れ</option>
+                  <option data-i18n="sell_cond_3">事故歴・傷あり</option>
+                  <option data-i18n="sell_cond_4">不動車・故障</option>
+                  <option data-i18n="sell_cond_5">トラック・ダンプ・重機</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label data-i18n="sell_lbl_notes">備考</label>
+                <textarea name="notes" class="form-control" rows="4" data-i18n-placeholder="sell_ph_notes" placeholder="色、車検残、希望時期、引き取り場所などをご記入ください。"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px;width:100%;" data-i18n="sell_submit">無料査定を依頼する</button>
+            <p style="margin-top:10px;font-size:12px;color:var(--text-secondary);text-align:center;">
+              <span data-i18n="form_privacy_prefix">送信により</span><a href="privacy.html" style="color:var(--text-accent);text-decoration:underline;" data-i18n="footer_privacy">プライバシーポリシー</a><span data-i18n="form_privacy_suffix">に同意したものとみなされます。</span>
+            </p>
+            <div class="form-toast" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--grey-200);box-shadow:var(--shadow-sm);">
+            <img src="images%20for%20the%20website/4.jpeg" data-i18n-alt="alt_sell_sign" alt="東京カー 野田市店 買取看板">
+          </div>
+          <div class="card-box">
+            <h3 style="color:var(--text-heading);margin-bottom:10px;" data-i18n="sell_call_t">お電話ですぐ査定相談</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;" data-i18n="sell_call_d">お急ぎの場合はお電話が最もスムーズです。</p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a href="tel:09099711783" class="btn btn-primary">📞 090-9971-1783</a>
+              <a href="tel:08098354479" class="btn btn-navy">📞 080-9835-4479</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="logo.jpeg" alt="東京カー">
+            <div><strong style="color:#fff;font-size:16px;display:block;" data-i18n="brand_title">東京カー</strong><span style="font-size:11px;color:rgba(255,255,255,0.65);" data-i18n="brand_sub">株式会社カアントレーディング</span></div>
+          </div>
+          <p data-i18n="footer_desc">安くて良い車が宜しければ東京カー。千葉県野田市より、高品質な中古車・トラック・重機の国内販売、買取、世界各国への輸出を行っています。</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_links">メニュー</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">ホーム</a></li>
+            <li><a href="inventory.html" data-i18n="nav_inventory">在庫一覧</a></li>
+            <li><a href="auctions.html" data-i18n="nav_auction_plain">オークション</a></li>
+            <li><a href="sell.html" data-i18n="nav_buy">買取</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_services">輸出・サービス</h4>
+          <ul>
+            <li><a href="export.html" data-i18n="dd_exp_ov">輸出サービス概要</a></li>
+            <li><a href="export.html#calculator" data-i18n="dd_exp_calc">輸出費用シミュレーター</a></li>
+            <li><a href="export.html#eligibility" data-i18n="dd_exp_imp">輸入年式チェック</a></li>
+            <li><a href="export.html#vin" data-i18n="dd_exp_vin">車台番号・VIN確認</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_contact">店舗・お問い合わせ</h4>
+          <ul>
+            <li data-i18n="topbar_loc">📍 千葉県野田市横内５７−２</li>
+            <li><a href="tel:09099711783">📞 090-9971-1783</a></li>
+            <li><a href="tel:08098354479">📞 080-9835-4479</a></li>
+            <li><a href="mailto:tokyo_car_dealer@yahoo.co.jp">✉️ tokyo_car_dealer@yahoo.co.jp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_rights">© 2026 東京カー 野田市店（株式会社カアントレーディング）. All rights reserved.</span>
+        <span data-i18n="footer_licence">千葉県公安委員会 古物商許可 第441080001708号 / 株式会社カアントレーディング</span>
+        <a href="privacy.html" data-i18n="footer_privacy">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="tel:09099711783" class="floating-call">📞 <span data-i18n="floating_call">無料相談</span></a>
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
