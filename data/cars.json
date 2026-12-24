@@ -1,7 +1,7 @@
 {
   "shopUrl": "https://www.carsensor.net/shop/chiba/318342003/stocklist/",
   "count": 15,
-  "lastSynced": "2026-12-23T12:12:11.271Z",
+  "lastSynced": "2026-12-24T18:41:31.894Z",
   "cars": [
     {
       "id": "AU7596127860",
@@ -124,30 +124,6 @@
       "url": "https://www.carsensor.net/usedcar/detail/AU7531431012/index.html"
     },
     {
-      "id": "AU7596786609",
-      "maker": "ボルボ",
-      "title": "V40 D4 SE ディーゼルターボ ディーゼルターボD4 SE/ワンオ-ナ-車/ナビ/バックカメラ/ス…",
-      "fullTitle": "ボルボ V40 D4 SE ディーゼルターボ ディーゼルターボD4 SE/ワンオ-ナ-車/ナビ/バックカメラ/スマ-トキ-DVD/ETCドライブレ/先進安全装備/運転支援システムインテリセーフ/シティ/セーフティ/全車速追従機能付ACC/BLIS/LKA/LCMA/CTA/RSI/DAC",
-      "imageUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/101/355/U00055101355/U00055101355_002L.JPG",
-      "thumbnailUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/101/355/U00055101355/U00055101355_002M.JPG",
-      "year": "2016",
-      "yearRaw": "2016 (H28)",
-      "mileage": "7.5万km",
-      "mileageKm": 75000,
-      "transmission": "フロアMTモード付8AT",
-      "fuel": "ディーゼル",
-      "bodyType": "ハッチバック",
-      "color": "黒",
-      "displacement": "2000CC",
-      "inspection": "車検整備付",
-      "repairHistory": "なし",
-      "basePrice": "58.6万円",
-      "basePriceYen": 586000,
-      "totalPrice": "63.8万円",
-      "totalPriceYen": 638000,
-      "url": "https://www.carsensor.net/usedcar/detail/AU7596786609/index.html"
-    },
-    {
       "id": "AU7240416768",
       "maker": "トヨタ",
       "title": "プリウスα 1.8 S プリウスαグレードSm/純正ナビ/フルセグTV&DVD/カラーバックモニタ-/ビ…",
@@ -170,6 +146,30 @@
       "totalPrice": "63.6万円",
       "totalPriceYen": 636000,
       "url": "https://www.carsensor.net/usedcar/detail/AU7240416768/index.html"
+    },
+    {
+      "id": "AU7596786609",
+      "maker": "ボルボ",
+      "title": "V40 D4 SE ディーゼルターボ ディーゼルターボD4 SE/ワンオ-ナ-車/ナビ/バックカメラ/ス…",
+      "fullTitle": "ボルボ V40 D4 SE ディーゼルターボ ディーゼルターボD4 SE/ワンオ-ナ-車/ナビ/バックカメラ/スマ-トキ-DVD/ETCドライブレ/先進安全装備/運転支援システムインテリセーフ/シティ/セーフティ/全車速追従機能付ACC/BLIS/LKA/LCMA/CTA/RSI/DAC",
+      "imageUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/101/355/U00055101355/U00055101355_002L.JPG",
+      "thumbnailUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/101/355/U00055101355/U00055101355_002M.JPG",
+      "year": "2016",
+      "yearRaw": "2016 (H28)",
+      "mileage": "7.5万km",
+      "mileageKm": 75000,
+      "transmission": "フロアMTモード付8AT",
+      "fuel": "ディーゼル",
+      "bodyType": "ハッチバック",
+      "color": "黒",
+      "displacement": "2000CC",
+      "inspection": "車検整備付",
+      "repairHistory": "なし",
+      "basePrice": "58.6万円",
+      "basePriceYen": 586000,
+      "totalPrice": "63.8万円",
+      "totalPriceYen": 638000,
+      "url": "https://www.carsensor.net/usedcar/detail/AU7596786609/index.html"
     },
     {
       "id": "AU7210087960",
