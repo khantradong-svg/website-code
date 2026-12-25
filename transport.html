@@ -12,6 +12,12 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css?v=2">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WXKVBR2J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <style>
     .transport-grid {
       display: grid;
@@ -127,7 +133,7 @@
             <a href="export.html#vin"><strong data-i18n="dd_exp_vin">車台番号・VIN確認</strong><span data-i18n="dd_exp_vin_d">実車の年式・エンジン型式をチェック</span></a>
           </div>
         </div>
-        <a href="transport.html" class="nav-link active">陸送</a>
+        <a href="transport.html" class="nav-link active" data-i18n="nav_transport">陸送</a>
         <a href="sell.html" class="nav-link" data-i18n="nav_buy">買取</a>
         <a href="contact.html" class="nav-link" data-i18n="nav_contact">お問い合わせ</a>
       </nav>
@@ -166,7 +172,7 @@
       <a href="inventory.html" data-i18n="nav_inventory">在庫一覧</a>
       <a href="auctions.html" data-i18n="nav_auction_plain">オークション</a>
       <a href="export.html" data-i18n="nav_export_plain">輸出サービス</a>
-      <a href="transport.html">陸送</a>
+      <a href="transport.html" data-i18n="nav_transport">陸送</a>
       <a href="sell.html" data-i18n="nav_buy">買取</a>
       <a href="contact.html" data-i18n="nav_contact">お問い合わせ</a>
     </div>
@@ -174,9 +180,9 @@
 
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">ホーム</a> / <span>全国陸送</span></div>
-      <h1>全国陸送サービス・料金検索</h1>
-      <p>千葉県野田市（東京カー 野田市店）より日本全国のご自宅・指定場所まで、安心・安全にお車をお届けいたします。</p>
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">ホーム</a> / <span id="trBread">全国陸送</span></div>
+      <h1 id="trHeroTitle">全国陸送サービス・料金検索</h1>
+      <p id="trHeroSub">千葉県野田市（東京カー 野田市店）より日本全国のご自宅・指定場所まで、安心・安全にお車をお届けいたします。</p>
     </div>
   </section>
 
@@ -185,8 +191,8 @@
       <div class="section-head">
         <div>
           <span class="section-kicker">NATIONWIDE TRANSPORT</span>
-          <h2>千葉県野田市発・地域別 陸送料金相場 & 車両別シミュレーター</h2>
-          <p class="section-sub">左の地域別相場表と、右の在庫・カーセンサー車両検索から陸送費目安をすぐにご確認いただけます。</p>
+          <h2 id="trSecTitle">千葉県野田市発・地域別 陸送料金相場 &amp; 車両別シミュレーター</h2>
+          <p class="section-sub" id="trSecSub">左の地域別相場表と、右の在庫・カーセンサー車両検索から陸送費目安をすぐにご確認いただけます。</p>
         </div>
       </div>
 
@@ -197,110 +203,37 @@
             <table style="width:100%;border-collapse:collapse;min-width:520px;text-align:left;">
               <thead>
                 <tr style="border-bottom:2px solid rgba(212,175,90,0.45);">
-                  <th style="padding:12px 10px;">地域</th>
-                  <th style="padding:12px 10px;">対象都道府県</th>
-                  <th style="padding:12px 10px;">平均陸送費（野田市発）</th>
-                  <th style="padding:12px 10px;">日数目安</th>
+                  <th id="trThRegion" style="padding:12px 10px;">地域</th>
+                  <th id="trThPref" style="padding:12px 10px;">対象都道府県</th>
+                  <th id="trThFee" style="padding:12px 10px;">平均陸送費（野田市発）</th>
+                  <th id="trThDays" style="padding:12px 10px;">日数目安</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">関東</td>
-                  <td style="padding:11px 10px;">千葉・東京・埼玉・茨城・神奈川・栃木・群馬</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥15,000 〜 ¥35,000</td>
-                  <td style="padding:11px 10px;">1〜2日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">甲信越・北陸</td>
-                  <td style="padding:11px 10px;">山梨・長野・新潟・富山・石川・福井</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥35,000 〜 ¥55,000</td>
-                  <td style="padding:11px 10px;">2〜3日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">東海</td>
-                  <td style="padding:11px 10px;">静岡・愛知・岐阜・三重</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥35,000 〜 ¥50,000</td>
-                  <td style="padding:11px 10px;">2〜3日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">南東北</td>
-                  <td style="padding:11px 10px;">福島・宮城・山形</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥45,000 〜 ¥70,000</td>
-                  <td style="padding:11px 10px;">2〜4日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">北東北</td>
-                  <td style="padding:11px 10px;">岩手・秋田・青森</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥75,000 〜 ¥105,000</td>
-                  <td style="padding:11px 10px;">3〜5日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">近畿（関西）</td>
-                  <td style="padding:11px 10px;">大阪・京都・兵庫・奈良・滋賀・和歌山</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥45,000 〜 ¥65,000</td>
-                  <td style="padding:11px 10px;">2〜4日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">中国</td>
-                  <td style="padding:11px 10px;">岡山・広島・山口・鳥取・島根</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥60,000 〜 ¥85,000</td>
-                  <td style="padding:11px 10px;">3〜5日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">四国</td>
-                  <td style="padding:11px 10px;">香川・徳島・愛媛・高知</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥65,000 〜 ¥90,000</td>
-                  <td style="padding:11px 10px;">3〜5日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">北部九州</td>
-                  <td style="padding:11px 10px;">福岡・佐賀・長崎・大分</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥65,000 〜 ¥85,000</td>
-                  <td style="padding:11px 10px;">4〜6日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">南九州</td>
-                  <td style="padding:11px 10px;">熊本・宮崎・鹿児島</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥80,000 〜 ¥110,000</td>
-                  <td style="padding:11px 10px;">5〜7日</td>
-                </tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <td style="padding:11px 10px;font-weight:700;">北海道</td>
-                  <td style="padding:11px 10px;">札幌・苫小牧・函館・道内各地</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥90,000 〜 ¥130,000</td>
-                  <td style="padding:11px 10px;">5〜8日</td>
-                </tr>
-                <tr>
-                  <td style="padding:11px 10px;font-weight:700;">沖縄（港止め）</td>
-                  <td style="padding:11px 10px;">那覇新港 等</td>
-                  <td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">¥120,000 〜 ¥180,000</td>
-                  <td style="padding:11px 10px;">7〜12日</td>
-                </tr>
-              </tbody>
+              <tbody id="trTableBody"></tbody>
             </table>
           </div>
-          <p style="margin-top:12px;font-size:13px;opacity:0.8;">
+          <p id="trTableNote" style="margin-top:12px;font-size:13px;opacity:0.8;">
             ※上記は普通乗用車（自走可能車）の一般的な相場目安です。軽自動車・大型SUV・トラック・不動車・離島・デポ止め格安プランはお気軽にお問い合わせください。
           </p>
         </div>
 
         <!-- Right: Car Search + Region Rikso Calculator -->
         <div class="card transport-calc-card">
-          <h3 style="margin-top:0;margin-bottom:6px;">🚗 在庫・カーセンサー車両 陸送費検索</h3>
-          <p style="font-size:13px;opacity:0.8;margin-top:0;margin-bottom:16px;">掲載中の車両を検索して、お届け先地域を選ぶと陸送費目安を計算します。</p>
+          <h3 id="trCalcTitle" style="margin-top:0;margin-bottom:6px;">🚗 在庫・カーセンサー車両 陸送費検索</h3>
+          <p id="trCalcSub" style="font-size:13px;opacity:0.8;margin-top:0;margin-bottom:16px;">掲載中の車両を検索して、お届け先地域を選ぶと陸送費目安を計算します。</p>
 
           <div class="transport-field">
-            <label for="riksoCarSearch">1. 車両を検索（メーカー・車名など）</label>
+            <label id="trLblSearch" for="riksoCarSearch">1. 車両を検索（メーカー・車名など）</label>
             <input type="text" id="riksoCarSearch" class="transport-input" placeholder="例: プリウス, セレナ, エクストレイル, BMW">
           </div>
 
           <div class="transport-field">
-            <label for="riksoCarSelect">2. 車両を選択（サイト &amp; カーセンサー掲載車）</label>
+            <label id="trLblSelect" for="riksoCarSelect">2. 車両を選択（サイト &amp; カーセンサー掲載車）</label>
             <select id="riksoCarSelect" class="transport-select"></select>
           </div>
 
           <div id="riksoCarPreview" class="transport-car-preview" style="display:none;">
-            <img id="riksoCarImg" src="" alt="選択車両">
+            <img id="riksoCarImg" src="" alt="Selected vehicle">
             <div style="min-width:0;">
               <div id="riksoCarTitle" style="font-weight:700;font-size:13.5px;line-height:1.35;"></div>
               <div id="riksoCarMeta" style="font-size:12px;opacity:0.8;margin-top:3px;"></div>
@@ -308,32 +241,19 @@
           </div>
 
           <div class="transport-field">
-            <label for="riksoRegionSelect">3. お届け先地域を選択</label>
-            <select id="riksoRegionSelect" class="transport-select">
-              <option value="kanto">関東（千葉・東京・埼玉・茨城・神奈川・栃木・群馬）</option>
-              <option value="koshinetsu">甲信越・北陸（山梨・長野・新潟・富山・石川・福井）</option>
-              <option value="tokai">東海（静岡・愛知・岐阜・三重）</option>
-              <option value="minamitohoku">南東北（福島・宮城・山形）</option>
-              <option value="kitatohoku">北東北（岩手・秋田・青森）</option>
-              <option value="kinki">近畿・関西（大阪・京都・兵庫・奈良・滋賀・和歌山）</option>
-              <option value="chugoku">中国（岡山・広島・山口・鳥取・島根）</option>
-              <option value="shikoku">四国（香川・徳島・愛媛・高知）</option>
-              <option value="kitakyushu">北部九州（福岡・佐賀・長崎・大分）</option>
-              <option value="minamikyushu">南九州（熊本・宮崎・鹿児島）</option>
-              <option value="hokkaido">北海道（札幌・苫小牧・函館 等）</option>
-              <option value="okinawa">沖縄（那覇新港 港止め）</option>
-            </select>
+            <label id="trLblRegion" for="riksoRegionSelect">3. お届け先地域を選択</label>
+            <select id="riksoRegionSelect" class="transport-select"></select>
           </div>
 
           <div class="transport-result-box">
-            <div style="font-size:12.5px;opacity:0.85;">陸送費目安（千葉県野田市発）</div>
+            <div id="trResLabel" style="font-size:12.5px;opacity:0.85;">陸送費目安（千葉県野田市発）</div>
             <div id="riksoFeeDisplay" style="font-size:24px;font-weight:800;color:var(--gold-light,#f3d68a);margin:4px 0;">—</div>
             <div id="riksoTotalDisplay" style="font-size:13px;margin-top:4px;"></div>
             <div id="riksoSourceNote" style="font-size:11.5px;opacity:0.75;margin-top:6px;"></div>
           </div>
 
           <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
-            <a href="tel:09099711783" class="btn btn-primary" style="text-align:center;">📞 この車両の正確な陸送費を相談</a>
+            <a id="trBtnCall" href="tel:09099711783" class="btn btn-primary" style="text-align:center;">📞 この車両の正確な陸送費を相談</a>
             <a id="riksoCarLink" href="inventory.html" target="_blank" rel="noopener" class="btn btn-outline" style="text-align:center;">車両ページを見る</a>
           </div>
         </div>
@@ -356,7 +276,7 @@
           <ul>
             <li><a href="index.html" data-i18n="nav_home">ホーム</a></li>
             <li><a href="inventory.html" data-i18n="nav_inventory">在庫一覧</a></li>
-            <li><a href="transport.html">陸送</a></li>
+            <li><a href="transport.html" data-i18n="nav_transport">陸送</a></li>
             <li><a href="sell.html" data-i18n="nav_buy">買取</a></li>
           </ul>
         </div>
@@ -392,19 +312,80 @@
   <script src="index.js"></script>
   <script>
     (function () {
-      var REGION_RATES = {
-        kanto: { label: "関東", min: 15000, max: 35000, days: "1〜2日" },
-        koshinetsu: { label: "甲信越・北陸", min: 35000, max: 55000, days: "2〜3日" },
-        tokai: { label: "東海", min: 35000, max: 50000, days: "2〜3日" },
-        minamitohoku: { label: "南東北", min: 45000, max: 70000, days: "2〜4日" },
-        kitatohoku: { label: "北東北", min: 75000, max: 105000, days: "3〜5日" },
-        kinki: { label: "近畿（関西）", min: 45000, max: 65000, days: "2〜4日" },
-        chugoku: { label: "中国", min: 60000, max: 85000, days: "3〜5日" },
-        shikoku: { label: "四国", min: 65000, max: 90000, days: "3〜5日" },
-        kitakyushu: { label: "北部九州", min: 65000, max: 85000, days: "4〜6日" },
-        minamikyushu: { label: "南九州", min: 80000, max: 110000, days: "5〜7日" },
-        hokkaido: { label: "北海道", min: 90000, max: 130000, days: "5〜8日" },
-        okinawa: { label: "沖縄（港止め）", min: 120000, max: 180000, days: "7〜12日" }
+      var REGIONS = [
+        { id: "kanto", ja: "関東", en: "Kanto", prefJa: "千葉・東京・埼玉・茨城・神奈川・栃木・群馬", prefEn: "Chiba, Tokyo, Saitama, Ibaraki, Kanagawa, Tochigi, Gunma", min: 15000, max: 35000, daysJa: "1〜2日", daysEn: "1–2 days" },
+        { id: "koshinetsu", ja: "甲信越・北陸", en: "Koshinetsu & Hokuriku", prefJa: "山梨・長野・新潟・富山・石川・福井", prefEn: "Yamanashi, Nagano, Niigata, Toyama, Ishikawa, Fukui", min: 35000, max: 55000, daysJa: "2〜3日", daysEn: "2–3 days" },
+        { id: "tokai", ja: "東海", en: "Tokai", prefJa: "静岡・愛知・岐阜・三重", prefEn: "Shizuoka, Aichi, Gifu, Mie", min: 35000, max: 50000, daysJa: "2〜3日", daysEn: "2–3 days" },
+        { id: "minamitohoku", ja: "南東北", en: "South Tohoku", prefJa: "福島・宮城・山形", prefEn: "Fukushima, Miyagi, Yamagata", min: 45000, max: 70000, daysJa: "2〜4日", daysEn: "2–4 days" },
+        { id: "kitatohoku", ja: "北東北", en: "North Tohoku", prefJa: "岩手・秋田・青森", prefEn: "Iwate, Akita, Aomori", min: 75000, max: 105000, daysJa: "3〜5日", daysEn: "3–5 days" },
+        { id: "kinki", ja: "近畿（関西）", en: "Kinki (Kansai)", prefJa: "大阪・京都・兵庫・奈良・滋賀・和歌山", prefEn: "Osaka, Kyoto, Hyogo, Nara, Shiga, Wakayama", min: 45000, max: 65000, daysJa: "2〜4日", daysEn: "2–4 days" },
+        { id: "chugoku", ja: "中国", en: "Chugoku", prefJa: "岡山・広島・山口・鳥取・島根", prefEn: "Okayama, Hiroshima, Yamaguchi, Tottori, Shimane", min: 60000, max: 85000, daysJa: "3〜5日", daysEn: "3–5 days" },
+        { id: "shikoku", ja: "四国", en: "Shikoku", prefJa: "香川・徳島・愛媛・高知", prefEn: "Kagawa, Tokushima, Ehime, Kochi", min: 65000, max: 90000, daysJa: "3〜5日", daysEn: "3–5 days" },
+        { id: "kitakyushu", ja: "北部九州", en: "North Kyushu", prefJa: "福岡・佐賀・長崎・大分", prefEn: "Fukuoka, Saga, Nagasaki, Oita", min: 65000, max: 85000, daysJa: "4〜6日", daysEn: "4–6 days" },
+        { id: "minamikyushu", ja: "南九州", en: "South Kyushu", prefJa: "熊本・宮崎・鹿児島", prefEn: "Kumamoto, Miyazaki, Kagoshima", min: 80000, max: 110000, daysJa: "5〜7日", daysEn: "5–7 days" },
+        { id: "hokkaido", ja: "北海道", en: "Hokkaido", prefJa: "札幌・苫小牧・函館・道内各地", prefEn: "Sapporo, Tomakomai, Hakodate & Hokkaido", min: 90000, max: 130000, daysJa: "5〜8日", daysEn: "5–8 days" },
+        { id: "okinawa", ja: "沖縄（港止め）", en: "Okinawa (Port Pickup)", prefJa: "那覇新港 等", prefEn: "Naha New Port, etc.", min: 120000, max: 180000, daysJa: "7〜12日", daysEn: "7–12 days" }
+      ];
+
+      var TXT = {
+        ja: {
+          bread: "全国陸送",
+          heroTitle: "全国陸送サービス・料金検索",
+          heroSub: "千葉県野田市（東京カー 野田市店）より日本全国のご自宅・指定場所まで、安心・安全にお車をお届けいたします。",
+          secTitle: "千葉県野田市発・地域別 陸送料金相場 & 車両別シミュレーター",
+          secSub: "左の地域別相場表と、右の在庫・カーセンサー車両検索から陸送費目安をすぐにご確認いただけます。",
+          thRegion: "地域",
+          thPref: "対象都道府県",
+          thFee: "平均陸送費（野田市発）",
+          thDays: "日数目安",
+          tableNote: "※上記は普通乗用車（自走可能車）の一般的な相場目安です。軽自動車・大型SUV・トラック・不動車・離島・デポ止め格安プランはお気軽にお問い合わせください。",
+          calcTitle: "🚗 在庫・カーセンサー車両 陸送費検索",
+          calcSub: "掲載中の車両を検索して、お届け先地域を選ぶと陸送費目安を計算します。",
+          lblSearch: "1. 車両を検索（メーカー・車名など）",
+          placeholder: "例: プリウス, セレナ, エクストレイル, BMW",
+          lblSelect: "2. 車両を選択（サイト & カーセンサー掲載車）",
+          lblRegion: "3. お届け先地域を選択",
+          resLabel: "陸送費目安（千葉県野田市発）",
+          btnCall: "📞 この車両の正確な陸送費を相談",
+          btnLink: "車両ページを見る",
+          noMatch: "該当する車両が見つかりませんでした",
+          estDelivery: "お届け目安：",
+          avgWord: "平均",
+          totalWord: "車両価格 + 平均陸送費 ＝ 約",
+          sourceLabel: "掲載元：",
+          siteSrc: "自社サイト",
+          csSrc: "カーセンサー",
+          vehicleLabel: "車両:"
+        },
+        en: {
+          bread: "Nationwide Transport",
+          heroTitle: "Nationwide Vehicle Transport & Fee Estimator",
+          heroSub: "Safe, reliable door-to-door delivery across Japan from our Noda, Chiba yard (Tokyo Car Noda).",
+          secTitle: "Rikso Transport Rates from Noda, Chiba & Vehicle Estimator",
+          secSub: "Browse average regional fees on the left, or search our website & CarSensor stock on the right.",
+          thRegion: "Region",
+          thPref: "Prefectures Covered",
+          thFee: "Avg. Transport Fee (from Noda)",
+          thDays: "Est. Delivery",
+          tableNote: "*Estimates above are for standard running passenger cars. Contact us for kei cars, large SUVs, trucks, non-runners, islands, or depot-pickup discounts.",
+          calcTitle: "🚗 Search Website & CarSensor Stock",
+          calcSub: "Search any listed vehicle and choose a destination region to estimate its transport fee.",
+          lblSearch: "1. Search Vehicle (Make, Model, Year)",
+          placeholder: "e.g. Prius, Serena, X-Trail, BMW",
+          lblSelect: "2. Select Vehicle (Website & CarSensor)",
+          lblRegion: "3. Select Destination Region",
+          resLabel: "Estimated Transport Fee (from Noda, Chiba)",
+          btnCall: "📞 Ask Exact Transport Quote",
+          btnLink: "View Vehicle Listing",
+          noMatch: "No matching vehicles found",
+          estDelivery: "Est. delivery: ",
+          avgWord: "Avg",
+          totalWord: "Vehicle + Avg. Transport ≈",
+          sourceLabel: "Source: ",
+          siteSrc: "Website Stock",
+          csSrc: "CarSensor",
+          vehicleLabel: "Vehicle:"
+        }
       };
 
       var searchEl = document.getElementById("riksoCarSearch");
@@ -418,33 +399,91 @@
       var totalEl = document.getElementById("riksoTotalDisplay");
       var noteEl = document.getElementById("riksoSourceNote");
       var linkEl = document.getElementById("riksoCarLink");
+      var tableBody = document.getElementById("trTableBody");
 
       var allCars = [];
 
-      function getMultiplier(bodyType, title) {
-        var text = ((bodyType || "") + " " + (title || "")).toLowerCase();
-        if (/トラック|ダンプ|バン|ハイエース|キャラバン|truck|dump|van/.test(text)) return { factor: 1.35, label: "大型・商用車サイズ目安 (+35%)" };
-        if (/suv|クロカン|ミニバン|1box|アルファード|ヴェルファイア|セレナ|エクストレイル|x1|ハリアー/.test(text)) return { factor: 1.15, label: "SUV・ミニバンサイズ目安 (+15%)" };
-        if (/軽|kei|ワゴンr|n-box|タント|ムーブ/.test(text)) return { factor: 0.9, label: "軽自動車サイズ目安 (-10%)" };
-        return { factor: 1.0, label: "普通乗用車サイズ目安 (標準)" };
+      function getLang() {
+        return (localStorage.getItem("siteLang") === "en" || document.documentElement.lang === "en") ? "en" : "ja";
       }
 
       function yen(n) {
         return "¥" + Math.round(n).toLocaleString("ja-JP");
       }
 
+      function getMultiplier(bodyType, title, lang) {
+        var text = ((bodyType || "") + " " + (title || "")).toLowerCase();
+        if (/トラック|ダンプ|バン|ハイエース|キャラバン|truck|dump|van/.test(text)) {
+          return { factor: 1.35, label: lang === "en" ? "Truck / Van size (+35%)" : "大型・商用車サイズ目安 (+35%)" };
+        }
+        if (/suv|クロカン|ミニバン|1box|アルファード|ヴェルファイア|セレナ|エクストレイル|x1|ハリアー/.test(text)) {
+          return { factor: 1.15, label: lang === "en" ? "SUV / Minivan size (+15%)" : "SUV・ミニバンサイズ目安 (+15%)" };
+        }
+        if (/軽|kei|ワゴンr|n-box|タント|ムーブ/.test(text)) {
+          return { factor: 0.9, label: lang === "en" ? "Kei car size (-10%)" : "軽自動車サイズ目安 (-10%)" };
+        }
+        return { factor: 1.0, label: lang === "en" ? "Standard passenger car (1.0x)" : "普通乗用車サイズ目安 (標準)" };
+      }
+
+      function renderTableAndRegions() {
+        var lang = getLang();
+        var t = TXT[lang];
+
+        document.getElementById("trBread").textContent = t.bread;
+        document.getElementById("trHeroTitle").textContent = t.heroTitle;
+        document.getElementById("trHeroSub").textContent = t.heroSub;
+        document.getElementById("trSecTitle").textContent = t.secTitle;
+        document.getElementById("trSecSub").textContent = t.secSub;
+        document.getElementById("trThRegion").textContent = t.thRegion;
+        document.getElementById("trThPref").textContent = t.thPref;
+        document.getElementById("trThFee").textContent = t.thFee;
+        document.getElementById("trThDays").textContent = t.thDays;
+        document.getElementById("trTableNote").textContent = t.tableNote;
+        document.getElementById("trCalcTitle").textContent = t.calcTitle;
+        document.getElementById("trCalcSub").textContent = t.calcSub;
+        document.getElementById("trLblSearch").textContent = t.lblSearch;
+        searchEl.placeholder = t.placeholder;
+        document.getElementById("trLblSelect").textContent = t.lblSelect;
+        document.getElementById("trLblRegion").textContent = t.lblRegion;
+        document.getElementById("trResLabel").textContent = t.resLabel;
+        document.getElementById("trBtnCall").textContent = t.btnCall;
+        linkEl.textContent = t.btnLink;
+
+        tableBody.innerHTML = REGIONS.map(function (r, idx) {
+          var border = idx < REGIONS.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.08);" : "";
+          return (
+            '<tr style="' + border + '">' +
+              '<td style="padding:11px 10px;font-weight:700;">' + (lang === "en" ? r.en : r.ja) + "</td>" +
+              '<td style="padding:11px 10px;">' + (lang === "en" ? r.prefEn : r.prefJa) + "</td>" +
+              '<td style="padding:11px 10px;font-weight:700;color:var(--gold-light,#f3d68a);">' + yen(r.min) + " 〜 " + yen(r.max) + "</td>" +
+              '<td style="padding:11px 10px;">' + (lang === "en" ? r.daysEn : r.daysJa) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        var prevRegion = regionEl.value || "kanto";
+        regionEl.innerHTML = REGIONS.map(function (r) {
+          var name = lang === "en" ? r.en + " (" + r.prefEn + ")" : r.ja + "（" + r.prefJa + "）";
+          return '<option value="' + r.id + '">' + name + "</option>";
+        }).join("");
+        regionEl.value = prevRegion;
+      }
+
       function renderSelect(query) {
+        var lang = getLang();
+        var t = TXT[lang];
+        var prevUid = selectEl.value;
         var q = (query || "").trim().toLowerCase();
         var filtered = allCars.filter(function (c) {
           if (!q) return true;
-          return (c.title + " " + c.maker + " " + c.year + " " + c.source).toLowerCase().indexOf(q) !== -1;
+          return (c.titleJa + " " + c.titleEn + " " + c.maker + " " + c.year + " " + c.sourceJa).toLowerCase().indexOf(q) !== -1;
         });
 
         selectEl.innerHTML = "";
         if (filtered.length === 0) {
           var opt = document.createElement("option");
           opt.value = "";
-          opt.textContent = "該当する車両が見つかりませんでした";
+          opt.textContent = t.noMatch;
           selectEl.appendChild(opt);
           updateCalc();
           return;
@@ -452,43 +491,57 @@
         filtered.forEach(function (car) {
           var opt = document.createElement("option");
           opt.value = car.uid;
-          opt.textContent = "[" + car.source + "] " + car.title + (car.priceYen ? " (" + Math.round(car.priceYen / 10000) + "万円)" : "");
+          var src = lang === "en" ? car.sourceEn : car.sourceJa;
+          var title = lang === "en" ? (car.titleEn || car.titleJa) : car.titleJa;
+          opt.textContent = "[" + src + "] " + title + (car.priceYen ? " (" + yen(car.priceYen) + ")" : "");
           selectEl.appendChild(opt);
         });
+        if (prevUid && filtered.some(function (c) { return c.uid === prevUid; })) {
+          selectEl.value = prevUid;
+        }
         updateCalc();
       }
 
       function updateCalc() {
+        var lang = getLang();
+        var t = TXT[lang];
         var uid = selectEl.value;
         var car = allCars.find(function (c) { return c.uid === uid; });
-        var reg = REGION_RATES[regionEl.value] || REGION_RATES.kanto;
+        var reg = REGIONS.find(function (r) { return r.id === regionEl.value; }) || REGIONS[0];
+        var days = lang === "en" ? reg.daysEn : reg.daysJa;
 
         if (!car) {
           previewEl.style.display = "none";
           feeEl.textContent = yen(reg.min) + " 〜 " + yen(reg.max);
-          totalEl.textContent = "お届け目安：" + reg.days;
+          totalEl.textContent = t.estDelivery + days;
           noteEl.textContent = "";
           return;
         }
 
         previewEl.style.display = "flex";
         imgEl.src = car.img || "logo.jpeg";
-        titleEl.textContent = car.title;
-        metaEl.textContent = (car.year ? car.year + "年 / " : "") + (car.bodyType || "乗用車") + (car.priceYen ? " / 車両: " + yen(car.priceYen) : "");
+        var displayTitle = lang === "en" ? (car.titleEn || car.titleJa) : car.titleJa;
+        titleEl.textContent = displayTitle;
+        metaEl.textContent = (car.year ? car.year + (lang === "en" ? " / " : "年 / ") : "") + (car.bodyType || (lang === "en" ? "Passenger" : "乗用車")) + (car.priceYen ? " / " + t.vehicleLabel + " " + yen(car.priceYen) : "");
 
-        var mult = getMultiplier(car.bodyType, car.title);
+        var mult = getMultiplier(car.bodyType, displayTitle, lang);
         var minFee = Math.round((reg.min * mult.factor) / 1000) * 1000;
         var maxFee = Math.round((reg.max * mult.factor) / 1000) * 1000;
         var avgFee = Math.round(((minFee + maxFee) / 2) / 1000) * 1000;
 
-        feeEl.textContent = yen(minFee) + " 〜 " + yen(maxFee) + "（平均 " + yen(avgFee) + "）";
+        feeEl.textContent = yen(minFee) + " 〜 " + yen(maxFee) + " (" + t.avgWord + " " + yen(avgFee) + ")";
         if (car.priceYen) {
-          totalEl.textContent = "車両価格 + 平均陸送費 ＝ 約 " + yen(car.priceYen + avgFee) + "（" + reg.days + "）";
+          totalEl.textContent = t.totalWord + " " + yen(car.priceYen + avgFee) + " (" + days + ")";
         } else {
-          totalEl.textContent = "お届け目安：" + reg.days;
+          totalEl.textContent = t.estDelivery + days;
         }
-        noteEl.textContent = mult.label + " ／ 掲載元：" + car.source;
+        noteEl.textContent = mult.label + " / " + t.sourceLabel + (lang === "en" ? car.sourceEn : car.sourceJa);
         linkEl.href = car.url || "inventory.html";
+      }
+
+      function refreshAll() {
+        renderTableAndRegions();
+        renderSelect(searchEl.value);
       }
 
       function loadCars() {
@@ -496,9 +549,11 @@
         siteVehicles.forEach(function (v) {
           allCars.push({
             uid: "site-" + v.id,
-            source: "自社サイト",
+            sourceJa: "自社サイト",
+            sourceEn: "Website",
             maker: v.make || "",
-            title: v.modelJa || v.model || "",
+            titleJa: v.modelJa || v.model || "",
+            titleEn: (v.make ? v.make + " " : "") + (v.model || v.modelJa || ""),
             year: v.year || "",
             bodyType: v.bodyType || v.category || "",
             priceYen: v.priceJpy || 0,
@@ -513,9 +568,11 @@
             (d.cars || []).forEach(function (c) {
               allCars.push({
                 uid: "cs-" + c.id,
-                source: "カーセンサー",
+                sourceJa: "カーセンサー",
+                sourceEn: "CarSensor",
                 maker: c.maker || "",
-                title: (c.maker ? c.maker + " " : "") + (c.title || ""),
+                titleJa: (c.maker ? c.maker + " " : "") + (c.title || ""),
+                titleEn: (c.maker ? c.maker + " " : "") + (c.title || ""),
                 year: c.year || "",
                 bodyType: c.bodyType || "",
                 priceYen: c.totalPriceYen || c.basePriceYen || 0,
@@ -523,16 +580,26 @@
                 url: c.url || "inventory.html"
               });
             });
-            renderSelect("");
+            refreshAll();
           })
           .catch(function () {
-            renderSelect("");
+            refreshAll();
           });
       }
 
       searchEl.addEventListener("input", function () { renderSelect(searchEl.value); });
       selectEl.addEventListener("change", updateCalc);
       regionEl.addEventListener("change", updateCalc);
+
+      // Re-translate when language switcher is clicked
+      var langMenu = document.getElementById("langMenu");
+      if (langMenu) {
+        langMenu.addEventListener("click", function () {
+          setTimeout(refreshAll, 20);
+        });
+      }
+
+      renderTableAndRegions();
       loadCars();
     })();
   </script>
