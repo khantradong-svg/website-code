@@ -123,6 +123,30 @@
       opt_le_15m: '150万円以下',
       opt_le_25m: '250万円以下',
       opt_le_3m: '300万円以下',
+      nav_compare: '比較',
+      btn_compare: '⚖️ 比較',
+      btn_comparing: '✓ 比較中',
+      compare_title: '車両の比較（最大3台）',
+      compare_empty: '比較する車両がまだ選ばれていません。在庫カードの「⚖️ 比較」を押してください。',
+      compare_clear: 'すべてクリア',
+      bd_title: 'お支払総額の内訳',
+      bd_base: '車両本体価格',
+      bd_fees: '諸費用（法定費用・点検整備等）',
+      bd_total: 'お支払総額（税込）',
+      loan_title: 'ローン月額シミュレーター',
+      loan_down: '頭金（円）',
+      loan_months: '支払回数',
+      loan_rate: '実質年率（%）',
+      loan_monthly: '月々のお支払い目安',
+      btn_print_quote: '🖨️ 見積書を印刷 / PDF保存',
+      btn_book_visit: '📅 現車確認・商談予約',
+      btn_whatsapp_car: '💬 WhatsAppでこの車を相談',
+      rev_eyebrow: 'CUSTOMER REVIEWS',
+      rev_title: 'お客様の声・野田市店の評価',
+      rev_sub: '千葉県野田市を中心に、全国・海外のお客様から高い評価をいただいております。',
+      cta_visit_title: '野田市店での現車確認・ビデオ商談も受付中！',
+      cta_visit_desc: 'ご来店の事前予約や、遠方・海外のお客様向けのWhatsApp/LINEライブ車両紹介も1分で予約できます。',
+      cta_visit_btn: '現車確認・ビデオ商談を予約する ›',
 
       // Stats & Marquee
       stat_1_l: '掲載・展示車両（随時入庫）',
@@ -534,6 +558,30 @@
       opt_le_15m: '≤ ¥1,500,000',
       opt_le_25m: '≤ ¥2,500,000',
       opt_le_3m: '≤ ¥3,000,000',
+      nav_compare: 'Compare',
+      btn_compare: '⚖️ Compare',
+      btn_comparing: '✓ Added',
+      compare_title: 'Side-by-Side Comparison (Max 3)',
+      compare_empty: 'No vehicles selected yet. Click "⚖️ Compare" on any car card.',
+      compare_clear: 'Clear All',
+      bd_title: 'Total Price Breakdown',
+      bd_base: 'Vehicle Base Price',
+      bd_fees: 'Fees & Registration',
+      bd_total: 'Total Out-the-Door Price',
+      loan_title: 'Monthly Loan Calculator',
+      loan_down: 'Down Payment (JPY)',
+      loan_months: 'Term (Months)',
+      loan_rate: 'Interest Rate (%)',
+      loan_monthly: 'Estimated Monthly Payment',
+      btn_print_quote: '🖨️ Print / Save Quote PDF',
+      btn_book_visit: '📅 Book Test Drive / Video Tour',
+      btn_whatsapp_car: '💬 Ask on WhatsApp',
+      rev_eyebrow: 'CUSTOMER REVIEWS',
+      rev_title: 'Customer Reviews — Noda Yard',
+      rev_sub: 'Trusted by domestic buyers across Japan and international importers worldwide.',
+      cta_visit_title: 'Book a Yard Visit or Live Video Walkaround!',
+      cta_visit_desc: 'Schedule a test drive in Noda, Chiba or request a live WhatsApp/LINE video inspection in 1 minute.',
+      cta_visit_btn: 'Book Visit or Video Tour ›',
 
       // Stats & Marquee
       stat_1_l: 'Live Synced Listings',
@@ -1238,7 +1286,10 @@
               <div class="vehicle-price-label">${t('lbl_price_est')}</div>
               <div class="vehicle-price" data-price-jpy="${v.priceJpy}">${formatPrice(v.priceJpy)}</div>
             </div>
-            <button type="button" class="btn btn-navy btn-sm" data-open-vehicle="${v.id}">${t('btn_details')}</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="compare-toggle ${getCompareIds().includes(v.id) ? 'active' : ''}" data-compare-id="${v.id}">${getCompareIds().includes(v.id) ? t('btn_comparing') : t('btn_compare')}</button>
+              <button type="button" class="btn btn-navy btn-sm" data-open-vehicle="${v.id}">${t('btn_details')}</button>
+            </div>
           </div>
         </div>
       </article>
@@ -1293,7 +1344,11 @@
               ${totalHtml}
               <div class="vehicle-price-sub">${t('lbl_base_price')}: ${baseText}</div>
             </div>
-            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-carsensor btn-sm">${t('btn_carsensor')}</a>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="compare-toggle ${getCompareIds().includes(car.id) ? 'active' : ''}" data-compare-id="${car.id}">${getCompareIds().includes(car.id) ? t('btn_comparing') : t('btn_compare')}</button>
+              <button type="button" class="btn btn-navy btn-sm" data-open-vehicle="${car.id}">${t('btn_details')}</button>
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-carsensor btn-sm" title="CarSensor">↗</a>
+            </div>
           </div>
         </div>
       </article>
@@ -1338,53 +1393,261 @@
     });
   }
 
-  function openVehicleModal(id) {
+  function getCompareIds() {
+    try {
+      const arr = JSON.parse(localStorage.getItem('tcCompareIds') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function updateCompareBadge() {
+    const ids = getCompareIds();
+    const el = document.getElementById('compareCount');
+    if (el) el.textContent = String(ids.length);
+    document.querySelectorAll('[data-compare-id]').forEach((btn) => {
+      const cid = btn.getAttribute('data-compare-id');
+      const on = ids.includes(cid);
+      btn.classList.toggle('active', on);
+      btn.textContent = on ? t('btn_comparing') : t('btn_compare');
+    });
+  }
+
+  function toggleCompareId(id) {
+    let ids = getCompareIds();
+    if (ids.includes(id)) {
+      ids = ids.filter((x) => x !== id);
+    } else {
+      if (ids.length >= 3) ids.shift();
+      ids.push(id);
+    }
+    localStorage.setItem('tcCompareIds', JSON.stringify(ids));
+    updateCompareBadge();
+  }
+
+  function findAnyVehicle(id) {
+    if (carSensorData && Array.isArray(carSensorData.cars)) {
+      const cs = carSensorData.cars.find((x) => x.id === id);
+      if (cs) {
+        const imgs = Array.isArray(cs.gallery) && cs.gallery.length ? cs.gallery : [cs.imageUrl || cs.thumbnailUrl || 'images%20for%20the%20website/18.jpeg'];
+        return {
+          isCarSensor: true,
+          id: cs.id,
+          title: translateCarTitle(cs),
+          make: translateMaker(cs.maker),
+          body: translateBody(cs.bodyType),
+          grade: '',
+          year: cs.year || '−',
+          mileage: translateMileage(cs),
+          fuel: translateFuel(cs.fuel),
+          trans: translateTrans(cs.transmission),
+          engine: cs.displacement || '−',
+          color: cs.color || '−',
+          chassis: cs.id,
+          inspection: cs.inspection || '−',
+          repair: cs.repairHistory || '−',
+          baseYen: cs.basePriceYen || 0,
+          totalYen: cs.totalPriceYen || cs.basePriceYen || 0,
+          notes: cs.fullTitle || cs.title || '',
+          url: cs.url || 'https://www.carsensor.net/shop/chiba/318342003/stocklist/',
+          images: imgs
+        };
+      }
+    }
     const v = DATA.vehicles.find((x) => x.id === id);
-    if (!v) return;
+    if (!v) return null;
+    return {
+      isCarSensor: false,
+      id: v.id,
+      title: currentLang === 'ja' ? v.modelJa : v.model,
+      make: translateMaker(v.make),
+      body: translateBody(v.bodyType),
+      grade: v.grade || '',
+      year: String(v.year),
+      mileage: `${v.mileageKm.toLocaleString('en-US')} km`,
+      fuel: translateFuel(v.fuel),
+      trans: translateTrans(v.transmission),
+      engine: v.engine || '−',
+      color: currentLang === 'ja' ? v.colorJa : v.colorEn,
+      chassis: v.chassis || '−',
+      inspection: '−',
+      repair: 'なし',
+      baseYen: v.priceJpy || 0,
+      totalYen: v.priceJpy || 0,
+      notes: currentLang === 'ja' ? v.notesJa : v.notesEn,
+      url: '',
+      images: v.images
+    };
+  }
+
+  function printVehicleQuote(item) {
+    const win = window.open('', '_blank', 'width=760,height=860');
+    if (!win) return;
+    const fees = Math.max(0, (item.totalYen || 0) - (item.baseYen || 0));
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Quote - ${escapeHtml(item.title)}</title>
+      <style>body{font-family:-apple-system,sans-serif;padding:32px;color:#0f172a;max-width:680px;margin:auto}h1{font-size:22px;border-bottom:3px solid #d4af5a;padding-bottom:10px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{padding:10px;border-bottom:1px solid #cbd5e1;text-align:left}th{background:#f8fafc;width:36%}.tot{font-size:18px;font-weight:800;color:#8b6718}.btn{padding:10px 18px;background:#0b1536;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}@media print{.btn{display:none}}</style>
+      </head><body>
+      <h1>東京カー 野田市店（株式会社カアントレーディング）御見積書</h1>
+      <p>千葉県野田市横内57-2 | TEL: 090-9971-1783 / 080-9835-4479 | https://tokyocar.co.jp</p>
+      <table>
+        <tr><th>車両名 / Vehicle</th><td>${escapeHtml(item.title)}</td></tr>
+        <tr><th>メーカー・ボディ</th><td>${escapeHtml(item.make)} · ${escapeHtml(item.body)}</td></tr>
+        <tr><th>年式 / Year</th><td>${escapeHtml(item.year)}</td></tr>
+        <tr><th>走行距離 / Mileage</th><td>${escapeHtml(item.mileage)}</td></tr>
+        <tr><th>燃料 / ミッション</th><td>${escapeHtml(item.fuel)} / ${escapeHtml(item.trans)}</td></tr>
+        <tr><th>車検 / 修復歴</th><td>${escapeHtml(item.inspection)} / ${escapeHtml(item.repair)}</td></tr>
+        <tr><th>車両本体価格</th><td>¥${(item.baseYen || 0).toLocaleString('en-US')}</td></tr>
+        <tr><th>諸費用（法定費用・整備等）</th><td>¥${fees.toLocaleString('en-US')}</td></tr>
+        <tr><th class="tot">お支払総額 / Total Price</th><td class="tot">¥${(item.totalYen || 0).toLocaleString('en-US')}</td></tr>
+      </table>
+      <p style="font-size:12px;color:#475569;">※陸送費（日本全国対応）や海外輸出（FOB/CIF）のお見積りはお気軽にお問い合わせください。</p>
+      <button class="btn" onclick="window.print()">🖨️ 印刷 / PDFで保存 (Print / Save PDF)</button>
+      </body></html>`);
+    win.document.close();
+  }
+
+  function ensureCompareModal() {
+    if (document.getElementById('compareModal')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'compareModal';
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal" role="dialog" aria-modal="true" style="padding:24px;max-width:960px;">
+        <button type="button" class="modal-close" id="closeCompareModal" aria-label="Close">×</button>
+        <div id="compareModalContent"></div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.classList.remove('open'); });
+    wrap.querySelector('#closeCompareModal').addEventListener('click', () => wrap.classList.remove('open'));
+  }
+
+  function openCompareModal() {
+    ensureCompareModal();
+    const modal = document.getElementById('compareModal');
+    const box = document.getElementById('compareModalContent');
+    const items = getCompareIds().map(findAnyVehicle).filter(Boolean);
+    if (!items.length) {
+      box.innerHTML = `<h3 style="color:var(--text-heading);margin-bottom:10px;">${t('compare_title')}</h3><p style="color:var(--text-secondary);">${t('compare_empty')}</p>`;
+      modal.classList.add('open');
+      return;
+    }
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-right:36px;">
+        <h3 style="font-family:var(--font-display);font-size:20px;color:var(--text-heading);margin:0;">${t('compare_title')}</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="clearCompareBtn">${t('compare_clear')}</button>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <tr><th></th>${items.map((x) => `<td><img src="${x.images[0]}" style="width:160px;height:105px;object-fit:cover;border-radius:8px;"><div style="font-weight:700;margin-top:6px;">${escapeHtml(x.title)}</div></td>`).join('')}</tr>
+          <tr><th>${t('lbl_total_price')}</th>${items.map((x) => `<td style="font-weight:800;color:var(--gold-light);">${x.totalYen ? formatPrice(x.totalYen) : 'Ask'}</td>`).join('')}</tr>
+          <tr><th>${t('lbl_year')}</th>${items.map((x) => `<td>${escapeHtml(x.year)}</td>`).join('')}</tr>
+          <tr><th>${t('lbl_mileage')}</th>${items.map((x) => `<td>${escapeHtml(x.mileage)}</td>`).join('')}</tr>
+          <tr><th>${t('lbl_fuel')}</th>${items.map((x) => `<td>${escapeHtml(x.fuel)}</td>`).join('')}</tr>
+          <tr><th>${t('lbl_trans')}</th>${items.map((x) => `<td>${escapeHtml(x.trans)}</td>`).join('')}</tr>
+          <tr><th>${currentLang === 'en' ? 'Inspection' : '車検 / 修復歴'}</th>${items.map((x) => `<td>${escapeHtml(x.inspection)} / ${escapeHtml(x.repair)}</td>`).join('')}</tr>
+          <tr><th></th>${items.map((x) => `<td><button type="button" class="btn btn-navy btn-sm" data-open-vehicle="${x.id}">${t('btn_details')}</button></td>`).join('')}</tr>
+        </table>
+      </div>
+    `;
+    box.querySelector('#clearCompareBtn')?.addEventListener('click', () => {
+      localStorage.setItem('tcCompareIds', '[]');
+      updateCompareBadge();
+      openCompareModal();
+    });
+    bindVehicleButtons(box);
+    modal.classList.add('open');
+  }
+
+  function openVehicleModal(id) {
+    const item = findAnyVehicle(id);
+    if (!item) return;
     ensureVehicleModal();
     const modal = document.getElementById('vehicleModal');
     const content = document.getElementById('vehicleModalContent');
-    const title = currentLang === 'ja' ? v.modelJa : v.model;
-    const notes = currentLang === 'ja' ? v.notesJa : v.notesEn;
-    const color = currentLang === 'ja' ? v.colorJa : v.colorEn;
+    let curImgIdx = 0;
+    const fees = Math.max(0, (item.totalYen || 0) - (item.baseYen || 0));
 
     content.innerHTML = `
       <div class="modal-vehicle-grid">
         <div>
-          <img id="modalMainImg" class="modal-main-img" src="${v.images[0]}" alt="${escapeHtml(title)}">
+          <div class="modal-gallery-wrap">
+            <img id="modalMainImg" class="modal-main-img" src="${item.images[0]}" alt="${escapeHtml(item.title)}">
+            ${item.images.length > 1 ? `<button type="button" class="modal-nav-arrow prev" id="modalPrevImg">‹</button><button type="button" class="modal-nav-arrow next" id="modalNextImg">›</button>` : ''}
+          </div>
           <div class="modal-thumbs">
-            ${v.images.map((img, i) => `<img src="${img}" alt="" class="modal-thumb ${i === 0 ? 'active' : ''}" data-thumb-src="${img}">`).join('')}
+            ${item.images.map((img, i) => `<img src="${img}" alt="" class="modal-thumb ${i === 0 ? 'active' : ''}" data-thumb-idx="${i}" data-thumb-src="${img}">`).join('')}
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="vehicle-make">${escapeHtml(translateMaker(v.make))} · ${escapeHtml(translateBody(v.bodyType))} · ${escapeHtml(v.grade)}</div>
-          <h2 style="font-family:var(--font-display);font-size:22px;color:var(--text-heading);line-height:1.25;">${escapeHtml(title)}</h2>
-          <div class="vehicle-price" style="font-size:24px;" data-price-jpy="${v.priceJpy}">${formatPrice(v.priceJpy)}</div>
-          <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.65;">${escapeHtml(notes)}</p>
-          <div class="vehicle-specs" style="font-size:13px;">
-            <span><strong>${t('lbl_year')}:</strong> ${v.year}</span>
-            <span><strong>${t('lbl_mileage')}:</strong> ${v.mileageKm.toLocaleString('en-US')} km</span>
-            <span><strong>${t('lbl_fuel')}:</strong> ${escapeHtml(translateFuel(v.fuel))}</span>
-            <span><strong>${t('lbl_engine')}:</strong> ${escapeHtml(v.engine)}</span>
-            <span><strong>${t('lbl_color')}:</strong> ${escapeHtml(color)}</span>
-            <span><strong>${t('lbl_chassis')}:</strong> ${escapeHtml(v.chassis)}</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="vehicle-make">${escapeHtml(item.make)} · ${escapeHtml(item.body)} ${item.grade ? '· ' + escapeHtml(item.grade) : ''}</div>
+          <h2 style="font-family:var(--font-display);font-size:21px;color:var(--text-heading);line-height:1.25;">${escapeHtml(item.title)}</h2>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">${escapeHtml(item.notes)}</p>
+
+          ${item.totalYen > 0 ? `
+          <div class="modal-breakdown">
+            <div style="font-weight:700;margin-bottom:4px;color:var(--text-heading);">${t('bd_title')}</div>
+            <div class="breakdown-row"><span>${t('bd_base')}</span><span>${formatPrice(item.baseYen)}</span></div>
+            <div class="breakdown-row"><span>${t('bd_fees')}</span><span>${formatPrice(fees)}</span></div>
+            <div class="breakdown-row total"><span>${t('bd_total')}</span><span>${formatPrice(item.totalYen)}</span></div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;">
-            <a href="contact.html?vehicle=${encodeURIComponent(v.model)}" class="btn btn-primary">${t('btn_inquire')}</a>
-            <a href="tel:${DATA.company.phone1.replace(/-/g, '')}" class="btn btn-outline">📞 ${DATA.company.phone1}</a>
-            <a href="tel:${DATA.company.phone2.replace(/-/g, '')}" class="btn btn-outline">📞 ${DATA.company.phone2}</a>
+          <div class="modal-loan-box">
+            <div style="font-weight:700;margin-bottom:6px;color:var(--text-heading);">${t('loan_title')}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+              <div><label style="font-size:11px;display:block;">${t('loan_down')}</label><input id="loanDown" type="number" class="form-control" value="100000" step="50000" style="padding:6px;font-size:12px;"></div>
+              <div><label style="font-size:11px;display:block;">${t('loan_months')}</label><select id="loanTerm" class="form-control" style="padding:6px;font-size:12px;"><option value="24">24</option><option value="36">36</option><option value="48">48</option><option value="60" selected>60</option><option value="72">72</option><option value="84">84</option></select></div>
+              <div><label style="font-size:11px;display:block;">${t('loan_rate')}</label><input id="loanRate" type="number" class="form-control" value="3.9" step="0.1" style="padding:6px;font-size:12px;"></div>
+            </div>
+            <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--text-secondary);">${t('loan_monthly')}</span>
+              <strong id="loanMonthlyOut" style="font-size:17px;color:var(--gold-light);">−</strong>
+            </div>
+          </div>` : ''}
+
+          <div class="vehicle-specs" style="font-size:12.5px;">
+            <span><strong>${t('lbl_year')}:</strong> ${escapeHtml(item.year)}</span>
+            <span><strong>${t('lbl_mileage')}:</strong> ${escapeHtml(item.mileage)}</span>
+            <span><strong>${t('lbl_fuel')}:</strong> ${escapeHtml(item.fuel)}</span>
+            <span><strong>${t('lbl_trans')}:</strong> ${escapeHtml(item.trans)}</span>
+            <span><strong>${t('lbl_engine')}:</strong> ${escapeHtml(item.engine)}</span>
+            <span><strong>${currentLang === 'en' ? 'Inspection' : '車検'}:</strong> ${escapeHtml(item.inspection)}</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+            <a href="contact.html?vehicle=${encodeURIComponent(item.title)}&mode=visit" class="btn btn-primary btn-sm">${t('btn_book_visit')}</a>
+            <a href="https://wa.me/819099711783?text=${encodeURIComponent('こんにちは！こちらの車両について相談したいです: ' + item.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${t('btn_whatsapp_car')}</a>
+            <button type="button" class="btn btn-navy btn-sm" id="modalPrintQuoteBtn">${t('btn_print_quote')}</button>
+            ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-carsensor btn-sm">${t('btn_carsensor')}</a>` : `<a href="tel:${DATA.company.phone1.replace(/-/g, '')}" class="btn btn-outline btn-sm">📞 ${DATA.company.phone1}</a>`}
           </div>
         </div>
       </div>
     `;
 
+    function setGalleryImg(idx) {
+      curImgIdx = (idx + item.images.length) % item.images.length;
+      content.querySelector('#modalMainImg').src = item.images[curImgIdx];
+      content.querySelectorAll('.modal-thumb').forEach((th, i) => th.classList.toggle('active', i === curImgIdx));
+    }
     content.querySelectorAll('.modal-thumb').forEach((thumb) => {
-      thumb.addEventListener('click', () => {
-        content.querySelector('#modalMainImg').src = thumb.getAttribute('data-thumb-src');
-        content.querySelectorAll('.modal-thumb').forEach((th) => th.classList.remove('active'));
-        thumb.classList.add('active');
-      });
+      thumb.addEventListener('click', () => setGalleryImg(parseInt(thumb.getAttribute('data-thumb-idx'), 10)));
     });
+    content.querySelector('#modalPrevImg')?.addEventListener('click', () => setGalleryImg(curImgIdx - 1));
+    content.querySelector('#modalNextImg')?.addEventListener('click', () => setGalleryImg(curImgIdx + 1));
+
+    const calcLoan = () => {
+      const out = content.querySelector('#loanMonthlyOut');
+      if (!out) return;
+      const down = Math.max(0, parseFloat(content.querySelector('#loanDown')?.value || '0') || 0);
+      const months = Math.max(1, parseInt(content.querySelector('#loanTerm')?.value || '60', 10));
+      const rate = Math.max(0, parseFloat(content.querySelector('#loanRate')?.value || '0') || 0) / 100 / 12;
+      const principal = Math.max(0, (item.totalYen || 0) - down);
+      const monthly = rate > 0
+        ? (principal * rate * Math.pow(1 + rate, months)) / (Math.pow(1 + rate, months) - 1)
+        : principal / months;
+      out.textContent = `¥${Math.round(monthly).toLocaleString('en-US')} / ${currentLang === 'en' ? 'mo' : '月'}`;
+    };
+    calcLoan();
+    ['#loanDown', '#loanTerm', '#loanRate'].forEach((sel) => content.querySelector(sel)?.addEventListener('input', calcLoan));
+    content.querySelector('#modalPrintQuoteBtn')?.addEventListener('click', () => printVehicleQuote(item));
 
     modal.classList.add('open');
   }
@@ -1392,6 +1655,9 @@
   function bindVehicleButtons(root) {
     (root || document).querySelectorAll('[data-open-vehicle]').forEach((btn) => {
       btn.addEventListener('click', () => openVehicleModal(btn.getAttribute('data-open-vehicle')));
+    });
+    (root || document).querySelectorAll('[data-compare-id]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleCompareId(btn.getAttribute('data-compare-id')));
     });
   }
 
@@ -1991,13 +2257,37 @@
     }
   }
 
+  function initFloatingChat() {
+    if (document.getElementById('floatingChatWrap')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'floatingChatWrap';
+    wrap.className = 'floating-chat-wrap';
+    wrap.innerHTML = `
+      <div class="floating-chat-menu" id="floatingChatMenu">
+        <a href="https://wa.me/819099711783" target="_blank" rel="noopener noreferrer">💬 WhatsApp (090-9971-1783)</a>
+        <a href="contact.html?mode=visit" data-i18n="btn_book_visit">📅 現車確認・商談予約</a>
+        <a href="tel:09099711783">📞 090-9971-1783</a>
+      </div>
+      <button type="button" class="floating-chat-btn" id="floatingChatBtn">💬 WhatsApp / <span data-i18n="nav_contact">お問い合わせ</span></button>
+    `;
+    document.body.appendChild(wrap);
+    wrap.querySelector('#floatingChatBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      wrap.querySelector('#floatingChatMenu').classList.toggle('open');
+    });
+    document.addEventListener('click', () => wrap.querySelector('#floatingChatMenu')?.classList.remove('open'));
+  }
+
   // ==================== BOOT ====================
   document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initSlideshow();
     initQuickFilter();
     initForms();
+    initFloatingChat();
+    document.getElementById('navCompareBtn')?.addEventListener('click', openCompareModal);
     applyLanguage(currentLang);
+    updateCompareBadge();
     loadCarSensorData();
   });
 })();

@@ -11,7 +11,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T9Z27FLSQX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -82,6 +82,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="nav-compare-btn" id="navCompareBtn">⚖️ <span data-i18n="nav_compare">比較</span> (<span id="compareCount">0</span>)</button>
         <button type="button" class="icon-btn" data-open-search aria-label="Search">🔍</button>
         <div class="switcher-dropdown">
           <button type="button" class="pill-btn" id="currencyToggleBtn">JPY ¥ ⌄</button>

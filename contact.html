@@ -11,7 +11,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T9Z27FLSQX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -78,6 +78,7 @@
         <a href="contact.html" class="nav-link active" data-i18n="nav_contact">お問い合わせ</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" class="nav-compare-btn" id="navCompareBtn">⚖️ <span data-i18n="nav_compare">比較</span> (<span id="compareCount">0</span>)</button>
         <button type="button" class="icon-btn" data-open-search aria-label="Search">🔍</button>
         <div class="switcher-dropdown">
           <button type="button" class="pill-btn" id="currencyToggleBtn">JPY ¥ ⌄</button>
@@ -150,6 +151,18 @@
               <div class="form-group full">
                 <label data-i18n="con_lbl_subject">件名・対象車両</label>
                 <input type="text" name="subject" id="contactSubject" class="form-control" data-i18n-placeholder="con_ph_subject" placeholder="在庫確認 / 輸出見積り / 買取相談">
+              </div>
+              <div class="form-group">
+                <label>ご相談方法 / Booking Type</label>
+                <select name="booking_mode" id="bookingMode" class="form-control">
+                  <option value="visit">現車確認・試乗予約（野田市店） / Yard Visit</option>
+                  <option value="video">WhatsApp・LINEビデオ商談 / Live Video Tour</option>
+                  <option value="quote">在庫・お見積り・輸出相談 / Quote &amp; Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>ご希望日時 / Preferred Date &amp; Time</label>
+                <input type="datetime-local" name="visit_datetime" class="form-control">
               </div>
               <div class="form-group full">
                 <label data-i18n="con_lbl_msg">メッセージ *</label>

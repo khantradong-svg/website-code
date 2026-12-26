@@ -213,15 +213,24 @@ async function fetchText(url) {
   return await res.text();
 }
 
-async function fetchExactFuel(url) {
+async function fetchDetailInfo(url, mainImg) {
+  const info = { fuel: null, gallery: [] };
   try {
     const html = await fetchText(url);
     const m = html.match(/<th[^>]*>\s*燃料\s*<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-    if (m) return stripTags(m[1]);
+    if (m) info.fuel = stripTags(m[1]);
+    const gallery = [];
+    if (mainImg) gallery.push(mainImg);
+    const mlMatches = html.match(/https:\/\/ccsrpcml\.carsensor\.net\/CSphoto\/ml\/[^\s"'<>]+?\/U[A-Za-z0-9]+_\d+_\d+\.jpg/gi) || [];
+    for (const u of mlMatches) {
+      if (!gallery.includes(u)) gallery.push(u);
+      if (gallery.length >= 20) break;
+    }
+    info.gallery = gallery;
   } catch (err) {
     console.warn(`Warning: detail fetch failed for ${url}: ${err.message}`);
   }
-  return null;
+  return info;
 }
 
 async function main() {
@@ -262,10 +271,11 @@ async function main() {
   }
 
   if (withDetails && !fromFile) {
-    console.log(`Fetching exact fuel type from ${allCars.length} detail pages...`);
+    console.log(`Fetching exact fuel type and gallery from ${allCars.length} detail pages...`);
     for (const car of allCars) {
-      const exactFuel = await fetchExactFuel(car.url);
-      if (exactFuel) car.fuel = exactFuel;
+      const info = await fetchDetailInfo(car.url, car.imageUrl);
+      if (info.fuel) car.fuel = info.fuel;
+      if (info.gallery && info.gallery.length) car.gallery = info.gallery;
       await new Promise((r) => setTimeout(r, 350));
     }
   }
