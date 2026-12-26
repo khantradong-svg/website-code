@@ -1652,13 +1652,8 @@
     modal.classList.add('open');
   }
 
-  function bindVehicleButtons(root) {
-    (root || document).querySelectorAll('[data-open-vehicle]').forEach((btn) => {
-      btn.addEventListener('click', () => openVehicleModal(btn.getAttribute('data-open-vehicle')));
-    });
-    (root || document).querySelectorAll('[data-compare-id]').forEach((btn) => {
-      btn.addEventListener('click', () => toggleCompareId(btn.getAttribute('data-compare-id')));
-    });
+  function bindVehicleButtons() {
+    // Handled globally via document click delegation so dynamic grids never double-fire or miss events
   }
 
   // ==================== GLOBAL SEARCH MODAL ====================
@@ -1759,6 +1754,7 @@
     if (newEl) {
       if (carSensorData && Array.isArray(carSensorData.cars) && carSensorData.cars.length > 0) {
         newEl.innerHTML = carSensorData.cars.map(buildCarSensorCardHTML).join('');
+        bindVehicleButtons(newEl);
       } else {
         const list = DATA.vehicles.slice(3, 6);
         newEl.innerHTML = list.map(buildVehicleCardHTML).join('');
@@ -2280,6 +2276,18 @@
 
   // ==================== BOOT ====================
   document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('click', (e) => {
+      const openBtn = e.target.closest('[data-open-vehicle]');
+      if (openBtn) {
+        openVehicleModal(openBtn.getAttribute('data-open-vehicle'));
+        return;
+      }
+      const cmpBtn = e.target.closest('[data-compare-id]');
+      if (cmpBtn) {
+        toggleCompareId(cmpBtn.getAttribute('data-compare-id'));
+        return;
+      }
+    });
     initNavigation();
     initSlideshow();
     initQuickFilter();
