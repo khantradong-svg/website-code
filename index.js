@@ -71,6 +71,7 @@
       chip_3: '2019年式はケニアに輸入できる？',
       cta_primary: '在庫を見る ›',
       cta_secondary: '🎛️ 条件で検索',
+      cta_ai: 'AIに質問',
       trust_1: '🛡️ 全車検査歴・修復歴を明示',
       trust_2: '🔨 オークション直仕入れ',
       trust_3: '🚢 RoRo・コンテナ輸送',
@@ -506,6 +507,7 @@
       chip_3: 'Can 2019 models enter Kenya?',
       cta_primary: 'View Stock ›',
       cta_secondary: '🎛️ Search by Filter',
+      cta_ai: 'Ask AI',
       trust_1: '🛡️ Transparent Inspection & History',
       trust_2: '🔨 Direct Auction Access',
       trust_3: '🚢 RoRo & Container Shipping',
@@ -2218,6 +2220,9 @@
 
     document.querySelectorAll('[data-open-search]').forEach((btn) => {
       btn.addEventListener('click', openSearchModal);
+    });
+    document.querySelectorAll('[data-open-ai]').forEach((btn) => {
+      btn.addEventListener('click', openAiChatModal);
     });
 
     const themeBtn = document.getElementById('themeToggleBtn');
