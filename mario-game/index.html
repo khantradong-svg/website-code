@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Mario Bros — HTML5 Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-wrapper">
+    <header class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">MARIO</span>
+        <span id="hud-score" class="hud-value">000000</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">COINS</span>
+        <span id="hud-coins" class="hud-value">x00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">WORLD</span>
+        <span id="hud-world" class="hud-value">1-1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TIME</span>
+        <span id="hud-time" class="hud-value">300</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">LIVES</span>
+        <span id="hud-lives" class="hud-value">x3</span>
+      </div>
+      <button id="mute-btn" class="mute-btn" title="Toggle Sound (M)">🔊</button>
+    </header>
+
+    <div class="screen-frame">
+      <canvas id="game-canvas" width="800" height="480"></canvas>
+    </div>
+
+    <footer class="controls-bar">
+      <div class="key-hints">
+        <span><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> Move</span>
+        <span><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> Jump</span>
+        <span><kbd>Shift</kbd> Run</span>
+        <span><kbd>P</kbd> Pause</span>
+        <span><kbd>M</kbd> Mute</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

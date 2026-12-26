@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #1f2440 0%, #0d0f1a 100%);
+  color: #f8fafc;
+  font-family: "Courier New", Courier, monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  user-select: none;
+}
+
+.arcade-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 840px;
+  width: 100%;
+}
+
+.hud-bar {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111827;
+  border: 3px solid #374151;
+  border-radius: 8px;
+  padding: 10px 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #9ca3af;
+}
+
+.hud-value {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #fde047;
+}
+
+.mute-btn {
+  background: #1f2937;
+  border: 2px solid #4b5563;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 18px;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, background 0.15s;
+}
+
+.mute-btn:hover {
+  background: #374151;
+}
+
+.mute-btn:active {
+  transform: scale(0.94);
+}
+
+.screen-frame {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 800 / 480;
+  background: #000;
+  border: 4px solid #374151;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.controls-bar {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: center;
+  padding: 6px 12px;
+  background: rgba(17, 24, 39, 0.75);
+  border-radius: 8px;
+  border: 1px solid #374151;
+}
+
+.key-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+kbd {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 11px;
+  color: #f8fafc;
+}

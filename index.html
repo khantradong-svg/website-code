@@ -12,7 +12,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T9Z27FLSQX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -303,6 +303,64 @@
       <span class="marquee-item">USS</span>
       <span class="marquee-item">TAA</span>
       <span class="marquee-item">JU</span>
+    </div>
+  </section>
+
+  <!-- 4.5 Discover by Type / Shop by Price / Needs -->
+  <section class="section section-grey discover-section">
+    <div class="container">
+      <div class="discover-block">
+        <h2 class="discover-title" data-i18n="disc_type_title">タイプ別で探す</h2>
+        <div class="type-grid">
+          <a href="inventory.html?bodyType=SUV" class="type-card">
+            <svg viewBox="0 0 64 36"><path d="M8 24h48v-5l-7-9H22l-8 7-6 2z"/><circle cx="18" cy="26" r="4.5"/><circle cx="46" cy="26" r="4.5"/></svg>
+            <span data-i18n="type_suv">SUV・クロカン</span>
+          </a>
+          <a href="inventory.html?bodyType=Minivan" class="type-card">
+            <svg viewBox="0 0 64 36"><path d="M7 24h50V14l-5-5H18l-8 7-3 2z"/><circle cx="17" cy="26" r="4.5"/><circle cx="47" cy="26" r="4.5"/></svg>
+            <span data-i18n="type_minivan">ミニバン</span>
+          </a>
+          <a href="inventory.html?bodyType=Hatchback" class="type-card">
+            <svg viewBox="0 0 64 36"><path d="M9 24h46v-4l-6-9H24l-9 7-6 2z"/><circle cx="18" cy="26" r="4.5"/><circle cx="46" cy="26" r="4.5"/></svg>
+            <span data-i18n="type_hatch">コンパクト・軽</span>
+          </a>
+          <a href="inventory.html?fuel=Hybrid" class="type-card">
+            <svg viewBox="0 0 64 36"><path d="M10 24h44v-4l-7-8H24l-8 6-6 2z"/><circle cx="19" cy="26" r="4.5"/><circle cx="45" cy="26" r="4.5"/><path d="M33 11l-3 5h4l-2 5"/></svg>
+            <span data-i18n="type_hybrid">ハイブリッド</span>
+          </a>
+          <a href="inventory.html?fuel=Diesel" class="type-card">
+            <svg viewBox="0 0 64 36"><path d="M8 24h48v-5l-8-9H22l-8 7-6 2z"/><circle cx="18" cy="26" r="4.5"/><circle cx="46" cy="26" r="4.5"/><path d="M29 15h6"/></svg>
+            <span data-i18n="type_diesel">ディーゼル車</span>
+          </a>
+          <a href="inventory.html?bodyType=Truck" class="type-card">
+            <svg viewBox="0 0 64 36"><path d="M6 24h52v-7H38V9H14l-8 8z"/><circle cx="16" cy="26" r="4.5"/><circle cx="46" cy="26" r="4.5"/></svg>
+            <span data-i18n="type_truck">トラック・ダンプ</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="discover-block">
+        <h2 class="discover-title" data-i18n="disc_price_title">ご予算から探す</h2>
+        <div class="price-grid">
+          <a href="inventory.html?maxPrice=500000" class="price-card" data-i18n="price_50">50万円以下</a>
+          <a href="inventory.html?maxPrice=700000" class="price-card" data-i18n="price_70">70万円以下</a>
+          <a href="inventory.html?maxPrice=1000000" class="price-card" data-i18n="price_100">100万円以下</a>
+          <a href="inventory.html?maxPrice=1500000" class="price-card" data-i18n="price_150">150万円以下</a>
+          <a href="inventory.html?maxPrice=2500000" class="price-card" data-i18n="price_250">250万円以下</a>
+          <a href="inventory.html?maxPrice=3000000" class="price-card" data-i18n="price_300">300万円以下</a>
+        </div>
+      </div>
+
+      <div class="discover-block">
+        <h2 class="discover-title" data-i18n="disc_needs_title">用途・ご希望に合わせて探す</h2>
+        <div class="needs-row">
+          <a href="inventory.html?bodyType=Hatchback" class="need-pill primary" data-i18n="need_commute">通勤・街乗り</a>
+          <a href="inventory.html?bodyType=Minivan" class="need-pill" data-i18n="need_family">ファミリー</a>
+          <a href="inventory.html?fuel=Hybrid" class="need-pill" data-i18n="need_eco">低燃費・ハイブリッド</a>
+          <a href="inventory.html?bodyType=SUV" class="need-pill" data-i18n="need_offroad">アウトドア・4WD</a>
+          <a href="inventory.html?bodyType=Truck" class="need-pill" data-i18n="need_work">仕事・ダンプ・商用</a>
+        </div>
+      </div>
     </div>
   </section>
 

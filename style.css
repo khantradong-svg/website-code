@@ -3154,3 +3154,118 @@ html[data-theme="light"] .modal-close {
   background: #ffffff;
   color: #0b1536;
 }
+
+/* ---------- Discover by Type / Shop by Price / Needs (Luxury Navy + Gold) ---------- */
+.discover-section { padding-top: 44px; padding-bottom: 44px; }
+.discover-block + .discover-block { margin-top: 38px; }
+.discover-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: var(--text-heading);
+  margin-bottom: 20px;
+}
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 1024px) { .type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 12px;
+  border-radius: 14px;
+  background: var(--bg-card, #11182c);
+  border: 1px solid rgba(212, 175, 90, 0.25);
+  color: var(--text-heading);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.type-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold, #d4af5a);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.type-card svg {
+  width: 48px;
+  height: 32px;
+  stroke: var(--gold-light, #f3d68a);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 960px) { .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.price-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px 12px;
+  border-radius: 12px;
+  background: var(--bg-card, #11182c);
+  border: 1px solid rgba(212, 175, 90, 0.25);
+  color: var(--gold-light, #f3d68a);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.price-card:hover {
+  background: rgba(212, 175, 90, 0.14);
+  border-color: var(--gold, #d4af5a);
+  transform: translateY(-2px);
+}
+.needs-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.need-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--bg-card, #11182c);
+  border: 1px solid rgba(212, 175, 90, 0.45);
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.need-pill:hover, .need-pill.primary {
+  background: var(--gold, #d4af5a);
+  color: #0b1020;
+  border-color: var(--gold, #d4af5a);
+}
+html[data-theme="light"] .type-card,
+html[data-theme="light"] .price-card,
+html[data-theme="light"] .need-pill {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+html[data-theme="light"] .type-card svg { stroke: #9a7420; }
+html[data-theme="light"] .price-card { color: #8b6718; }
+html[data-theme="light"] .need-pill.primary,
+html[data-theme="light"] .need-pill:hover {
+  background: #d4af5a;
+  color: #0b1020;
+  border-color: #d4af5a;
+}
