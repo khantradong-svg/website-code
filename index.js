@@ -2253,6 +2253,123 @@
     }
   }
 
+  function localAiFallbackReply(q) {
+    const low = q.toLowerCase();
+    const cars = (carSensorData && Array.isArray(carSensorData.cars)) ? carSensorData.cars : [];
+    const matches = cars.filter((c) => {
+      const hay = `${c.maker} ${MAKER_MAP[c.maker] || ''} ${c.title} ${c.fullTitle} ${c.fuel} ${FUEL_MAP[c.fuel] || ''} ${c.bodyType} ${c.year}`.toLowerCase();
+      return q.split(/[\s、,]+/).some((w) => w.length >= 2 && hay.includes(w.toLowerCase()));
+    });
+    if (/住所|場所|どこ|address|location|hours|営業時間|電話|phone/.test(low)) {
+      return currentLang === 'en'
+        ? 'Tokyo Car Noda Yard is at 57-2 Yokouchi, Noda-shi, Chiba. Open daily 9:00–19:00. TEL: 090-9971-1783 / 080-9835-4479.'
+        : '東京カー 野田市店は「千葉県野田市横内57-2」にございます。毎日 9:00〜19:00 営業、お電話は 090-9971-1783 / 080-9835-4479 までお気軽にどうぞ！';
+    }
+    if (/陸送|delivery|transport|送料|県/.test(low)) {
+      return currentLang === 'en'
+        ? 'We deliver nationwide across Japan from Noda, Chiba! Check exact rates by prefecture on our Transport (陸送) tab.'
+        : '千葉県野田市から日本全国へ陸送対応しております！「陸送」タブで都道府県別の料金をすぐにご確認いただけます。';
+    }
+    if (/輸出|export|ship|kenya|uganda|cif|fob|roro/.test(low)) {
+      return currentLang === 'en'
+        ? 'We export worldwide via RoRo & Container (FOB/CIF) with JEVIC/QISJ inspection and USS/TAA/JU auction bidding! Tell us your destination port or budget.'
+        : 'RoRo・コンテナ船での海外輸出（FOB/CIF、JEVIC検査、USS/TAA/JUオークション代行）に対応しております！仕向港やご希望車種をお知らせください。';
+    }
+    const show = (matches.length ? matches : cars).slice(0, 3);
+    if (!show.length) {
+      return currentLang === 'en'
+        ? 'Please ask about our cars, prices, test drives, or export! Call/WhatsApp 090-9971-1783.'
+        : 'お車の在庫・総額・車検・陸送・輸出など何でもご質問ください！お急ぎの場合は 090-9971-1783 までどうぞ。';
+    }
+    const lines = show.map((c) => `・${translateCarTitle(c)} (${c.year} / ${c.mileage} / ${c.totalPrice || c.basePrice || '応談'})`);
+    return (currentLang === 'en' ? 'Here are matching cars in stock:\n' : '現在在庫中の関連車両はこちらです：\n') + lines.join('\n') + (currentLang === 'en' ? '\n\nClick "Inventory" or WhatsApp 090-9971-1783 for details!' : '\n\n「在庫一覧」から詳細・見積書・ローン試算をご覧いただけます！');
+  }
+
+  function ensureAiChatModal() {
+    if (document.getElementById('aiChatModal')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'aiChatModal';
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal modal-sm" role="dialog" aria-modal="true" style="padding:22px;max-width:520px;">
+        <button type="button" class="modal-close" id="closeAiChatModal" aria-label="Close">×</button>
+        <h3 style="font-family:var(--font-display);font-size:18px;color:var(--text-heading);margin:0 0 6px;">🤖 Tokyo Car AI Assistant</h3>
+        <p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 8px;">${currentLang === 'en' ? 'Ask about any car, price, shaken, delivery, or export!' : '在庫車・お支払総額・車検・陸送・輸出について何でもAIにご質問ください！'}</p>
+        <div class="ai-chat-msgs" id="aiChatMsgs">
+          <div class="ai-msg bot">${currentLang === 'en' ? 'Hello! How can I help you find a car today?' : 'こんにちは！東京カーAIアシスタントです。お探しの車種やご予算、陸送費など何でもお聞きください。'}</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input type="text" id="aiChatInput" class="form-control" placeholder="${currentLang === 'en' ? 'e.g. Any hybrid under ¥1,000,000?' : '例: 100万円以下のハイブリッドはありますか？'}">
+          <button type="button" class="btn btn-primary btn-sm" id="aiChatSendBtn">${currentLang === 'en' ? 'Send' : '送信'}</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.classList.remove('open'); });
+    wrap.querySelector('#closeAiChatModal').addEventListener('click', () => wrap.classList.remove('open'));
+
+    const sendMsg = async () => {
+      const inp = wrap.querySelector('#aiChatInput');
+      const box = wrap.querySelector('#aiChatMsgs');
+      const text = (inp.value || '').trim();
+      if (!text) return;
+      inp.value = '';
+      const uDiv = document.createElement('div');
+      uDiv.className = 'ai-msg user';
+      uDiv.textContent = text;
+      box.appendChild(uDiv);
+
+      const bDiv = document.createElement('div');
+      bDiv.className = 'ai-msg bot';
+      bDiv.textContent = '...';
+      box.appendChild(bDiv);
+      box.scrollTop = box.scrollHeight;
+
+      const renderBotActions = (userText) => {
+        const acts = document.createElement('div');
+        acts.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
+        const waUrl = `https://wa.me/819099711783?text=${encodeURIComponent(userText)}`;
+        acts.innerHTML = `
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:11.5px;">💬 WhatsApp</a>
+          <a href="contact.html?mode=visit" class="btn btn-outline btn-sm" style="padding:5px 10px;font-size:11.5px;">📅 ${currentLang === 'en' ? 'Book Visit' : '来店・ビデオ予約'}</a>
+          <a href="tel:09099711783" class="btn btn-outline btn-sm" style="padding:5px 10px;font-size:11.5px;">📞 090-9971-1783</a>
+          <a href="inventory.html" class="btn btn-outline btn-sm" style="padding:5px 10px;font-size:11.5px;">🚗 ${currentLang === 'en' ? 'Inventory' : '在庫を見る'}</a>
+        `;
+        bDiv.appendChild(acts);
+      };
+
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 5000);
+        const res = await fetch('https://gills-darkroom-lint.ngrok-free.dev/api/public-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+          body: JSON.stringify({ message: text, lang: currentLang }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tid);
+        if (res.ok) {
+          const d = await res.json();
+          bDiv.textContent = d.reply || localAiFallbackReply(text);
+        } else {
+          bDiv.textContent = localAiFallbackReply(text);
+        }
+      } catch {
+        bDiv.textContent = localAiFallbackReply(text);
+      }
+      renderBotActions(text);
+      box.scrollTop = box.scrollHeight;
+    };
+    wrap.querySelector('#aiChatSendBtn').addEventListener('click', sendMsg);
+    wrap.querySelector('#aiChatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMsg(); });
+  }
+
+  function openAiChatModal() {
+    ensureAiChatModal();
+    document.getElementById('aiChatModal').classList.add('open');
+    setTimeout(() => document.getElementById('aiChatInput')?.focus(), 100);
+  }
+
   function initFloatingChat() {
     if (document.getElementById('floatingChatWrap')) return;
     const wrap = document.createElement('div');
@@ -2260,13 +2377,18 @@
     wrap.className = 'floating-chat-wrap';
     wrap.innerHTML = `
       <div class="floating-chat-menu" id="floatingChatMenu">
+        <button type="button" id="openAiChatMenuBtn" style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:rgba(212,175,90,0.2);border:1px solid rgba(212,175,90,0.45);color:var(--gold-light,#f3d68a);font-size:13px;font-weight:700;cursor:pointer;text-align:left;">🤖 AIに質問する / Ask AI</button>
         <a href="https://wa.me/819099711783" target="_blank" rel="noopener noreferrer">💬 WhatsApp (090-9971-1783)</a>
         <a href="contact.html?mode=visit" data-i18n="btn_book_visit">📅 現車確認・商談予約</a>
         <a href="tel:09099711783">📞 090-9971-1783</a>
       </div>
-      <button type="button" class="floating-chat-btn" id="floatingChatBtn">💬 WhatsApp / <span data-i18n="nav_contact">お問い合わせ</span></button>
+      <button type="button" class="floating-chat-btn" id="floatingChatBtn">🤖 AI・WhatsApp / <span data-i18n="nav_contact">お問い合わせ</span></button>
     `;
     document.body.appendChild(wrap);
+    wrap.querySelector('#openAiChatMenuBtn').addEventListener('click', () => {
+      wrap.querySelector('#floatingChatMenu').classList.remove('open');
+      openAiChatModal();
+    });
     wrap.querySelector('#floatingChatBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       wrap.querySelector('#floatingChatMenu').classList.toggle('open');
