@@ -1156,6 +1156,7 @@
   }
 
   function formatPrice(jpyAmount, cur) {
+    if (!jpyAmount || Number(jpyAmount) <= 0) return currentLang === 'en' ? 'Ask' : '応談';
     const code = cur || currentCurrency;
     const cfg = CURRENCIES[code] || CURRENCIES.JPY;
     const val = Math.round(Number(jpyAmount) * cfg.rate);
@@ -1253,6 +1254,8 @@
     renderDestinationsGrid();
     updateCalculator();
     updateAllPrices();
+    updateCompareBadge();
+    if (typeof refreshAiChatLanguage === 'function') refreshAiChatLanguage();
   }
 
   // ==================== VEHICLE CARDS (SINGLE-CAR PHOTOS ONLY) ====================
@@ -2290,6 +2293,20 @@
     return (currentLang === 'en' ? 'Here are matching cars in stock:\n' : '現在在庫中の関連車両はこちらです：\n') + lines.join('\n') + (currentLang === 'en' ? '\n\nClick "Inventory" or WhatsApp 090-9971-1783 for details!' : '\n\n「在庫一覧」から詳細・見積書・ローン試算をご覧いただけます！');
   }
 
+  function refreshAiChatLanguage() {
+    const modal = document.getElementById('aiChatModal');
+    if (!modal) return;
+    const isEn = currentLang === 'en';
+    const sub = modal.querySelector('#aiChatSub');
+    const inp = modal.querySelector('#aiChatInput');
+    const send = modal.querySelector('#aiChatSendBtn');
+    const greet = modal.querySelector('#aiChatGreeting');
+    if (sub) sub.textContent = isEn ? 'Ask about any car, price, shaken, delivery, or export!' : '在庫車・お支払総額・車検・陸送・輸出について何でもAIにご質問ください！';
+    if (inp) inp.placeholder = isEn ? 'e.g. Any hybrid under ¥1,000,000?' : '例: 100万円以下のハイブリッドはありますか？';
+    if (send) send.textContent = isEn ? 'Send' : '送信';
+    if (greet) greet.textContent = isEn ? 'Hello! How can I help you find a car today?' : 'こんにちは！東京カーAIアシスタントです。お探しの車種やご予算、陸送費など何でもお聞きください。';
+  }
+
   function ensureAiChatModal() {
     if (document.getElementById('aiChatModal')) return;
     const wrap = document.createElement('div');
@@ -2299,13 +2316,13 @@
       <div class="modal modal-sm" role="dialog" aria-modal="true" style="padding:22px;max-width:520px;">
         <button type="button" class="modal-close" id="closeAiChatModal" aria-label="Close">×</button>
         <h3 style="font-family:var(--font-display);font-size:18px;color:var(--text-heading);margin:0 0 6px;">🤖 Tokyo Car AI Assistant</h3>
-        <p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 8px;">${currentLang === 'en' ? 'Ask about any car, price, shaken, delivery, or export!' : '在庫車・お支払総額・車検・陸送・輸出について何でもAIにご質問ください！'}</p>
+        <p id="aiChatSub" style="font-size:12.5px;color:var(--text-secondary);margin:0 0 8px;"></p>
         <div class="ai-chat-msgs" id="aiChatMsgs">
-          <div class="ai-msg bot">${currentLang === 'en' ? 'Hello! How can I help you find a car today?' : 'こんにちは！東京カーAIアシスタントです。お探しの車種やご予算、陸送費など何でもお聞きください。'}</div>
+          <div class="ai-msg bot" id="aiChatGreeting"></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:8px;">
-          <input type="text" id="aiChatInput" class="form-control" placeholder="${currentLang === 'en' ? 'e.g. Any hybrid under ¥1,000,000?' : '例: 100万円以下のハイブリッドはありますか？'}">
-          <button type="button" class="btn btn-primary btn-sm" id="aiChatSendBtn">${currentLang === 'en' ? 'Send' : '送信'}</button>
+          <input type="text" id="aiChatInput" class="form-control">
+          <button type="button" class="btn btn-primary btn-sm" id="aiChatSendBtn"></button>
         </div>
       </div>
     `;
@@ -2371,6 +2388,7 @@
 
   function openAiChatModal() {
     ensureAiChatModal();
+    refreshAiChatLanguage();
     document.getElementById('aiChatModal').classList.add('open');
     setTimeout(() => document.getElementById('aiChatInput')?.focus(), 100);
   }
