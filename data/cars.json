@@ -1,7 +1,7 @@
 {
   "shopUrl": "https://www.carsensor.net/shop/chiba/318342003/stocklist/",
-  "count": 15,
-  "lastSynced": "2026-12-28T12:52:49.309Z",
+  "count": 14,
+  "lastSynced": "2026-12-28T18:45:26.298Z",
   "cars": [
     {
       "id": "AU7596127860",
@@ -50,30 +50,6 @@
       "totalPrice": "55.6万円",
       "totalPriceYen": 556000,
       "url": "https://www.carsensor.net/usedcar/detail/AU7611749411/index.html"
-    },
-    {
-      "id": "AU7596948873",
-      "maker": "トヨタ",
-      "title": "プリウスα 1.8 G チューン ブラック 特別.限定1.8Gチューンブラック/メモリーナビ/TV/DV…",
-      "fullTitle": "トヨタ プリウスα 1.8 G チューン ブラック 特別.限定1.8Gチューンブラック/メモリーナビ/TV/DVD/クルーズコントロール/LEDヘッドライト/フロントフォッグ/S-VSC/ETC/社外19インチアルミ/盗難防止装置/本革巻きステアリング/保証付き ブラック",
-      "imageUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/170/625/U00055170625/U00055170625_001L.JPG",
-      "thumbnailUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/170/625/U00055170625/U00055170625_001M.JPG",
-      "year": "2013",
-      "yearRaw": "2013 (H25)",
-      "mileage": "7.9万km",
-      "mileageKm": 79000,
-      "transmission": "インパネCVT",
-      "fuel": "ハイブリッド",
-      "bodyType": "ミニバン",
-      "color": "黒",
-      "displacement": "1800CC",
-      "inspection": "車検整備付",
-      "repairHistory": "なし",
-      "basePrice": "65.8万円",
-      "basePriceYen": 658000,
-      "totalPrice": "73.8万円",
-      "totalPriceYen": 738000,
-      "url": "https://www.carsensor.net/usedcar/detail/AU7596948873/index.html"
     },
     {
       "id": "AU7596786609",
