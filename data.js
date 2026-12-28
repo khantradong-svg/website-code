@@ -53,11 +53,6 @@ window.SITE_DATA = {
       chassis: "WBAHT920605J63294",
       status: "in_stock",
       images: [
-        "images%20for%20the%20website/bmw-x1/1.jpeg",
-        "images%20for%20the%20website/bmw-x1/2.jpeg",
-        "images%20for%20the%20website/bmw-x1/3.jpeg",
-        "images%20for%20the%20website/bmw-x1/4.jpeg",
-        "images%20for%20the%20website/bmw-x1/5.jpeg",
         "images%20for%20the%20website/bmw-x1/6.jpeg",
         "images%20for%20the%20website/bmw-x1/7.jpeg",
         "images%20for%20the%20website/bmw-x1/8.jpeg",
