@@ -2372,7 +2372,7 @@
 
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 15000);
+        const tid = setTimeout(() => ctrl.abort(), 25000);
         if (!window._aiChatHistory) window._aiChatHistory = [];
         const res = await fetch('https://gills-darkroom-lint.ngrok-free.dev/api/public-chat', {
           method: 'POST',
