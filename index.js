@@ -2362,17 +2362,21 @@
 
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 5000);
+        const tid = setTimeout(() => ctrl.abort(), 15000);
+        if (!window._aiChatHistory) window._aiChatHistory = [];
         const res = await fetch('https://gills-darkroom-lint.ngrok-free.dev/api/public-chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
-          body: JSON.stringify({ message: text, lang: currentLang }),
+          body: JSON.stringify({ message: text, lang: currentLang, history: window._aiChatHistory }),
           signal: ctrl.signal
         });
         clearTimeout(tid);
         if (res.ok) {
           const d = await res.json();
-          bDiv.textContent = d.reply || localAiFallbackReply(text);
+          const rep = d.reply || localAiFallbackReply(text);
+          bDiv.textContent = rep;
+          window._aiChatHistory.push({ role: 'user', text }, { role: 'assistant', text: rep });
+          if (window._aiChatHistory.length > 16) window._aiChatHistory = window._aiChatHistory.slice(-16);
         } else {
           bDiv.textContent = localAiFallbackReply(text);
         }
