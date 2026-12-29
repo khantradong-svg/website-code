@@ -2268,6 +2268,16 @@
       const hay = `${c.maker} ${MAKER_MAP[c.maker] || ''} ${c.title} ${c.fullTitle} ${c.fuel} ${FUEL_MAP[c.fuel] || ''} ${c.bodyType} ${c.year}`.toLowerCase();
       return q.split(/[\s、,]+/).some((w) => w.length >= 2 && hay.includes(w.toLowerCase()));
     });
+    if (/^(hi|hello|hey|good morning|good afternoon|こんにちは|こんばんは|はじめまして)[\s!！?？.]*$/i.test(q.trim())) {
+      return currentLang === 'en'
+        ? 'Hello! Welcome to Tokyo Car (Khan Trading Co., Ltd.) in Noda, Chiba. Ask me anything about our cars in stock, Japanese auction sourcing (USS/TAA/JU), worldwide export, or car buybacks!'
+        : 'こんにちは！東京カー 野田市店（株式会社カアントレーディング）です。在庫車・オークション代行（USS/TAA/JU）・全国陸送・海外輸出・お車買取など何でもお気軽にお尋ねください！';
+    }
+    if (/business|bussines|bussiness|company|about|who are|service|auction|uss|taa|buyback|sell|会社|事業|東京カー|サービス|オークション|買取/.test(low)) {
+      return currentLang === 'en'
+        ? 'Tokyo Car (Khan Trading Co., Ltd., Noda-shi, Chiba) specializes in: 1) Domestic used car sales with nationwide delivery across Japan, 2) Direct USS/TAA/JU Japanese auto auction bidding to source any car to your budget, 3) Worldwide RoRo & Container export (FOB/CIF with JEVIC/QISJ inspection), and 4) Instant cash buyback for cars, trucks, dump trucks, and accident vehicles. Call/WhatsApp 090-9971-1783 (9:00–19:00 daily)!'
+        : '東京カー 野田市店（株式会社カアントレーディング）は、①厳選中古車の店頭・全国陸送販売、②USS・TAA・JUなど主要オークションからの直接仕入れ代行、③RoRo・コンテナ船での世界各国への輸出（FOB/CIF・JEVIC検査対応）、④乗用車・トラック・ダンプ・事故車の高価即現金買取を行っております。お気軽に 090-9971-1783 までお問い合わせください！';
+    }
     if (/住所|場所|どこ|address|location|hours|営業時間|電話|phone/.test(low)) {
       return currentLang === 'en'
         ? 'Tokyo Car Noda Yard is at 57-2 Yokouchi, Noda-shi, Chiba. Open daily 9:00–19:00. TEL: 090-9971-1783 / 080-9835-4479.'
@@ -2278,15 +2288,15 @@
         ? 'We deliver nationwide across Japan from Noda, Chiba! Check exact rates by prefecture on our Transport (陸送) tab.'
         : '千葉県野田市から日本全国へ陸送対応しております！「陸送」タブで都道府県別の料金をすぐにご確認いただけます。';
     }
-    if (/輸出|export|ship|kenya|uganda|cif|fob|roro/.test(low)) {
+    if (/輸出|export|ship|kenya|uganda|pakistan|uk|canada|australia|new zealand|cif|fob|roro|container/.test(low)) {
       return currentLang === 'en'
-        ? 'We export worldwide via RoRo & Container (FOB/CIF) with JEVIC/QISJ inspection and USS/TAA/JU auction bidding! Tell us your destination port or budget.'
-        : 'RoRo・コンテナ船での海外輸出（FOB/CIF、JEVIC検査、USS/TAA/JUオークション代行）に対応しております！仕向港やご希望車種をお知らせください。';
+        ? 'We export worldwide via RoRo & Container (FOB/CIF) with JEVIC/QISJ inspection and USS/TAA/JU auction bidding! For example, 2026 estimates: Karachi RoRo ~$950 / Container ~$2,150; UK RoRo ~$1,650 / Container ~$3,200; Mombasa RoRo ~$1,250. Check the Export tab or WhatsApp 090-9971-1783!'
+        : 'RoRo・コンテナ船での海外輸出（FOB/CIF、JEVIC検査、USS/TAA/JUオークション代行）に対応しております！2026年目安：パキスタンRoRo約$950、イギリスRoRo約$1,650、ケニアRoRo約$1,250〜。詳しくは輸出タブまたは 090-9971-1783 までどうぞ！';
     }
     if (!matches.length) {
       return currentLang === 'en'
-        ? 'That exact vehicle is not in our yard stock right now, but we can buy it directly for you from major Japanese auctions (USS / TAA / JU)! Please contact our agent via WhatsApp or call 090-9971-1783 with your preferred model and budget.'
-        : '現在こちらの車両は店頭在庫にございませんが、USS・TAA・JUなどの主要オークションからご希望に合わせて直接お取り寄せ（落札）が可能です！ぜひ担当エージェント（WhatsAppまたは 090-9971-1783）までお気軽にご相談ください。';
+        ? 'That exact vehicle is not in our yard stock right now, but we can buy it directly for you from major Japanese auctions (USS / TAA / JU)! Or ask anything about our services, export, or delivery — contact our agent via WhatsApp or 090-9971-1783.'
+        : '現在こちらの車両は店頭在庫にございませんが、USS・TAA・JUなどの主要オークションからご希望に合わせて直接お取り寄せ（落札）が可能です！サービスや輸出・陸送についてのご質問も、担当エージェント（WhatsAppまたは 090-9971-1783）までお気軽にどうぞ。';
     }
     const show = matches.slice(0, 3);
     const lines = show.map((c) => `・${translateCarTitle(c)} (${c.year} / ${c.mileage} / ${c.fuel || ''} / ${c.transmission || ''} / 車検:${c.inspection || '-'} / ${c.totalPrice || c.basePrice || '応談'})`);
