@@ -2283,14 +2283,14 @@
         ? 'We export worldwide via RoRo & Container (FOB/CIF) with JEVIC/QISJ inspection and USS/TAA/JU auction bidding! Tell us your destination port or budget.'
         : 'RoRo・コンテナ船での海外輸出（FOB/CIF、JEVIC検査、USS/TAA/JUオークション代行）に対応しております！仕向港やご希望車種をお知らせください。';
     }
-    const show = (matches.length ? matches : cars).slice(0, 3);
-    if (!show.length) {
+    if (!matches.length) {
       return currentLang === 'en'
-        ? 'Please ask about our cars, prices, test drives, or export! Call/WhatsApp 090-9971-1783.'
-        : 'お車の在庫・総額・車検・陸送・輸出など何でもご質問ください！お急ぎの場合は 090-9971-1783 までどうぞ。';
+        ? 'That exact vehicle is not in our yard stock right now, but we can buy it directly for you from major Japanese auctions (USS / TAA / JU)! Please contact our agent via WhatsApp or call 090-9971-1783 with your preferred model and budget.'
+        : '現在こちらの車両は店頭在庫にございませんが、USS・TAA・JUなどの主要オークションからご希望に合わせて直接お取り寄せ（落札）が可能です！ぜひ担当エージェント（WhatsAppまたは 090-9971-1783）までお気軽にご相談ください。';
     }
-    const lines = show.map((c) => `・${translateCarTitle(c)} (${c.year} / ${c.mileage} / ${c.totalPrice || c.basePrice || '応談'})`);
-    return (currentLang === 'en' ? 'Here are matching cars in stock:\n' : '現在在庫中の関連車両はこちらです：\n') + lines.join('\n') + (currentLang === 'en' ? '\n\nClick "Inventory" or WhatsApp 090-9971-1783 for details!' : '\n\n「在庫一覧」から詳細・見積書・ローン試算をご覧いただけます！');
+    const show = matches.slice(0, 3);
+    const lines = show.map((c) => `・${translateCarTitle(c)} (${c.year} / ${c.mileage} / ${c.fuel || ''} / ${c.transmission || ''} / 車検:${c.inspection || '-'} / ${c.totalPrice || c.basePrice || '応談'})`);
+    return (currentLang === 'en' ? 'Here are matching cars in stock:\n' : '現在在庫中の関連車両と主な仕様はこちらです：\n') + lines.join('\n') + (currentLang === 'en' ? '\n\nNeed another model or feature details? Contact our agent via WhatsApp or 090-9971-1783 — we also source directly from Japanese auctions!' : '\n\n装備の詳細や、在庫にないお車もオークションからお探しできます！担当エージェント（WhatsApp / 090-9971-1783）までお気軽にどうぞ。');
   }
 
   function refreshAiChatLanguage() {
