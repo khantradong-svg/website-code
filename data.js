@@ -235,16 +235,16 @@ window.SITE_DATA = {
     }
   ],
 
-  // Destination guide & cost estimator parameters
+  // Destination guide & cost estimator parameters (2026 market estimates, USD)
   destinations: [
-    { code: "KE", nameJa: "ケニア", nameEn: "Kenya", port: "Mombasa", maxAge: 8, drive: "RHD", roroUsd: 1350, containerUsd: 2450, transitDays: "28–38", inspection: "JEVIC / QISJ Required" },
-    { code: "UG", nameJa: "ウガンダ", nameEn: "Uganda", port: "Mombasa (Transit)", maxAge: 15, drive: "RHD", roroUsd: 1400, containerUsd: 2550, transitDays: "32–42", inspection: "JEVIC Recommended" },
-    { code: "TZ", nameJa: "タンザニア", nameEn: "Tanzania", port: "Dar es Salaam", maxAge: 10, drive: "RHD", roroUsd: 1450, containerUsd: 2600, transitDays: "30–40", inspection: "TBS Inspection" },
-    { code: "GB", nameJa: "イギリス", nameEn: "United Kingdom", port: "Southampton / Bristol", maxAge: 99, drive: "RHD", roroUsd: 1850, containerUsd: 3100, transitDays: "40–55", inspection: "IVA (under 10 yrs)" },
-    { code: "CA", nameJa: "カナダ", nameEn: "Canada", port: "Vancouver", maxAge: 99, minAge: 15, drive: "RHD/LHD", roroUsd: 1650, containerUsd: 2950, transitDays: "14–22", inspection: "15-Year Rule Applies" },
-    { code: "NZ", nameJa: "ニュージーランド", nameEn: "New Zealand", port: "Auckland", maxAge: 99, drive: "RHD", roroUsd: 1500, containerUsd: 2700, transitDays: "18–26", inspection: "Biosecurity / ESC Rules" },
-    { code: "AU", nameJa: "オーストラリア", nameEn: "Australia", port: "Brisbane / Melbourne", maxAge: 99, drive: "RHD", roroUsd: 1550, containerUsd: 2800, transitDays: "16–24", inspection: "SEVS / 25-Year Rule" },
-    { code: "PK", nameJa: "パキスタン", nameEn: "Pakistan", port: "Karachi", maxAge: 3, drive: "RHD", roroUsd: 1250, containerUsd: 2250, transitDays: "22–32", inspection: "Personal Baggage / Gift Scheme" }
+    { code: "KE", nameJa: "ケニア", nameEn: "Kenya", port: "Mombasa", maxAge: 8, drive: "RHD", roroUsd: 1250, containerUsd: 2550, transitDays: "30–45", inspection: "JEVIC / QISJ Required" },
+    { code: "UG", nameJa: "ウガンダ", nameEn: "Uganda", port: "Mombasa (Transit)", maxAge: 15, drive: "RHD", roroUsd: 1350, containerUsd: 2650, transitDays: "34–48", inspection: "JEVIC Recommended" },
+    { code: "TZ", nameJa: "タンザニア", nameEn: "Tanzania", port: "Dar es Salaam", maxAge: 10, drive: "RHD", roroUsd: 1350, containerUsd: 2650, transitDays: "30–42", inspection: "TBS Inspection" },
+    { code: "GB", nameJa: "イギリス", nameEn: "United Kingdom", port: "Southampton / Bristol", maxAge: 99, drive: "RHD", roroUsd: 1650, containerUsd: 3200, transitDays: "35–55", inspection: "IVA (under 10 yrs)" },
+    { code: "CA", nameJa: "カナダ", nameEn: "Canada", port: "Vancouver", maxAge: 99, minAge: 15, drive: "RHD/LHD", roroUsd: 1650, containerUsd: 2200, transitDays: "20–35", inspection: "15-Year Rule Applies" },
+    { code: "NZ", nameJa: "ニュージーランド", nameEn: "New Zealand", port: "Auckland", maxAge: 99, drive: "RHD", roroUsd: 1250, containerUsd: 1950, transitDays: "18–26", inspection: "Biosecurity / ESC Rules" },
+    { code: "AU", nameJa: "オーストラリア", nameEn: "Australia", port: "Brisbane / Melbourne", maxAge: 99, drive: "RHD", roroUsd: 1100, containerUsd: 1850, transitDays: "20–27", inspection: "SEVS / 25-Year Rule" },
+    { code: "PK", nameJa: "パキスタン", nameEn: "Pakistan", port: "Karachi", maxAge: 3, drive: "RHD", roroUsd: 950, containerUsd: 2150, transitDays: "14–26", inspection: "Personal Baggage / Gift Scheme" }
   ],
 
   news: [
