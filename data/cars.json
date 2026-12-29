@@ -1,7 +1,7 @@
 {
   "shopUrl": "https://www.carsensor.net/shop/chiba/318342003/stocklist/",
-  "count": 15,
-  "lastSynced": "2026-12-29T07:12:47.513Z",
+  "count": 16,
+  "lastSynced": "2026-12-29T12:51:01.196Z",
   "cars": [
     {
       "id": "AU7596127860",
@@ -338,6 +338,30 @@
       "totalPrice": "125.6万円",
       "totalPriceYen": 1256000,
       "url": "https://www.carsensor.net/usedcar/detail/AU7639972970/index.html"
+    },
+    {
+      "id": "AU7640924385",
+      "maker": "トヨタ",
+      "title": "エスティマ 2.4 アエラス アエラス2.4/ナビ/TV/DVD/両側パワ-スライド/フリップダウンモニ…",
+      "fullTitle": "トヨタ エスティマ 2.4 アエラス アエラス2.4/ナビ/TV/DVD/両側パワ-スライド/フリップダウンモニター/クルーズコントロール/フロントフォッグ/S-VSC/ETC/新デザイン18インチアルミ/盗難防止装置/本革巻きステアリング/禁煙車/保証付き",
+      "imageUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/281/412/U00055281412/U00055281412_001L.JPG",
+      "thumbnailUrl": "https://ccsrpcma.carsensor.net/CSphoto/bkkn/281/412/U00055281412/U00055281412_001M.JPG",
+      "year": "2014",
+      "yearRaw": "2014 (H26)",
+      "mileage": "17万km",
+      "mileageKm": 170000,
+      "transmission": "インパネMTモード付CVT",
+      "fuel": "ガソリン",
+      "bodyType": "ミニバン",
+      "color": "青Ｍ",
+      "displacement": "2400CC",
+      "inspection": "2027(R09) 年06月",
+      "repairHistory": "なし",
+      "basePrice": "37.5万円",
+      "basePriceYen": 375000,
+      "totalPrice": "42.5万円",
+      "totalPriceYen": 425000,
+      "url": "https://www.carsensor.net/usedcar/detail/AU7640924385/index.html"
     },
     {
       "id": "AU7283543689",
